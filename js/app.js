@@ -1950,9 +1950,7 @@
       savedSettings = createdSettings;
     }
 
-    const objectiveTitle =
-      typeof savedSettings.objective === "string" ? savedSettings.objective.trim() : "";
-    elements.objectiveDisplay.textContent = objectiveTitle || DEFAULT_OBJECTIVE;
+    elements.objectiveDisplay.textContent = savedSettings.objective;
     goals = parseGoals(savedSettings.goals);
     demands = parseDemands(savedSettings.demands);
     onCalls = parseOnCalls(savedSettings.on_calls);
