@@ -165,6 +165,7 @@
   let calendarWeekStart = null;
   let selectedGoalIndex = null;
   let pendingSettingsSave = Promise.resolve();
+  let settingsSaveTimer = null;
   let photoStripOffsetVh = 0;
   let photoStripPointerId = null;
   let photoStripDragStartY = 0;
@@ -222,6 +223,30 @@
       actionPlan: goal.actionPlan || "",
       measure: goal.measure || "",
       deadline: goal.deadline || ""
+    }));
+  }
+
+  function parseImprovements(value) {
+    if (value === null || typeof value === "undefined") {
+      return [];
+    }
+
+    if (
+      !Array.isArray(value) ||
+      value.some((improvement) =>
+        !improvement ||
+        typeof improvement !== "object" ||
+        Array.isArray(improvement) ||
+        ["what", "how", "when"].some((field) => typeof improvement[field] !== "string")
+      )
+    ) {
+      throw new Error("As melhorias salvas estão em formato inválido. Verifique os dados de melhorias no Supabase.");
+    }
+
+    return value.map((improvement) => ({
+      what: improvement.what,
+      how: improvement.how,
+      when: improvement.when
     }));
   }
 
@@ -1299,6 +1324,7 @@
       title.addEventListener("input", () => {
         goals[index].title = title.value;
         renderHomeGoalProgress();
+        scheduleSettingsSave();
       });
       title.addEventListener("change", () => {
         goals[index].title = title.value.trim();
@@ -1344,7 +1370,7 @@
     renderHomeGoalProgress();
   }
 
-  function addImprovementRow() {
+  function addImprovementRow(shouldFocus = true) {
     const rows = elements.improvementsList.querySelectorAll(".improvements-row");
     const index = rows.length + 1;
     const row = rows[0].cloneNode(true);
@@ -1373,8 +1399,36 @@
     });
 
     elements.improvementsList.append(row);
-    row.querySelector(".improvement-note").focus();
-    row.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    if (shouldFocus) {
+      row.querySelector(".improvement-note").focus();
+      row.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    }
+  }
+
+  function readImprovements() {
+    return Array.from(elements.improvementsList.querySelectorAll(".improvements-row"), (row) => {
+      const [what, how, when] = Array.from(row.querySelectorAll(".improvement-note"), (field) => field.value);
+      return { what, how, when };
+    });
+  }
+
+  function restoreImprovements(improvements) {
+    while (elements.improvementsList.children.length > DEFAULT_IMPROVEMENT_COUNT) {
+      elements.improvementsList.lastElementChild.remove();
+    }
+
+    const rowCount = Math.max(DEFAULT_IMPROVEMENT_COUNT, improvements.length);
+    while (elements.improvementsList.children.length < rowCount) {
+      addImprovementRow(false);
+    }
+
+    Array.from(elements.improvementsList.querySelectorAll(".improvements-row")).forEach((row, index) => {
+      const improvement = improvements[index] || {};
+      const values = [improvement.what, improvement.how, improvement.when];
+      row.querySelectorAll(".improvement-note").forEach((field, fieldIndex) => {
+        field.value = values[fieldIndex] || "";
+      });
+    });
   }
 
   function escapePdfText(value) {
@@ -1913,7 +1967,7 @@
 
     const { data: settings, error: settingsError } = await supabaseClient
       .from("pdi_settings")
-      .select("objective, contract_end_date, goals, demands, on_calls, daily_notes, closeout_checks, calendar_events")
+      .select("objective, contract_end_date, goals, improvements, demands, on_calls, daily_notes, closeout_checks, calendar_events")
       .eq("user_id", userId)
       .maybeSingle();
 
@@ -1933,13 +1987,14 @@
         .insert({
           user_id: userId,
           objective: "",
+          improvements: [],
           demands: [],
           on_calls: [],
           daily_notes: [],
           closeout_checks: createDefaultCloseoutChecks(),
           calendar_events: []
         })
-        .select("objective, contract_end_date, goals, demands, on_calls, daily_notes, closeout_checks, calendar_events")
+        .select("objective, contract_end_date, goals, improvements, demands, on_calls, daily_notes, closeout_checks, calendar_events")
         .single();
 
       if (createError) {
@@ -1958,6 +2013,7 @@
     elements.objectiveDisplay.textContent =
       LEGACY_DEFAULT_OBJECTIVES.includes(objectiveTitle) ? "" : objectiveTitle;
     goals = parseGoals(savedSettings.goals);
+    restoreImprovements(parseImprovements(savedSettings.improvements));
     demands = parseDemands(savedSettings.demands);
     onCalls = parseOnCalls(savedSettings.on_calls);
     dailyNotes = parseDailyNotes(savedSettings.daily_notes);
@@ -1988,6 +2044,7 @@
       return false;
     }
 
+    setMessage(statusElement, "Salvando alterações...", "pending");
     const objective = elements.objectiveDisplay.textContent.trim();
 
     try {
@@ -1998,6 +2055,7 @@
             user_id: signedInUser.id,
             objective,
             goals,
+            improvements: readImprovements(),
             demands,
             on_calls: onCalls,
             daily_notes: dailyNotes,
@@ -2023,8 +2081,32 @@
   }
 
   function queueSettingsSave() {
+    if (settingsSaveTimer !== null) {
+      window.clearTimeout(settingsSaveTimer);
+      settingsSaveTimer = null;
+    }
     pendingSettingsSave = pendingSettingsSave.then(() => saveSettings());
     return pendingSettingsSave;
+  }
+
+  function flushScheduledSettingsSave() {
+    if (settingsSaveTimer !== null) {
+      window.clearTimeout(settingsSaveTimer);
+      settingsSaveTimer = null;
+      return queueSettingsSave();
+    }
+    return pendingSettingsSave;
+  }
+
+  function scheduleSettingsSave() {
+    if (settingsSaveTimer !== null) {
+      window.clearTimeout(settingsSaveTimer);
+    }
+    setMessage(settingsStatusElement(), "Salvando alterações...", "pending");
+    settingsSaveTimer = window.setTimeout(() => {
+      settingsSaveTimer = null;
+      queueSettingsSave();
+    }, 350);
   }
 
   function openPhotoPicker(multiple) {
@@ -2253,7 +2335,15 @@
     showScreen("goal-details");
   });
   document.addEventListener("keydown", navigateScreenWithArrow);
-  elements.addImprovement.addEventListener("click", addImprovementRow);
+  elements.addImprovement.addEventListener("click", () => {
+    addImprovementRow();
+    queueSettingsSave();
+  });
+  elements.improvementsList.addEventListener("input", (event) => {
+    if (event.target instanceof HTMLTextAreaElement) {
+      scheduleSettingsSave();
+    }
+  });
   elements.downloadPdiPdf.addEventListener("click", downloadPdiPdf);
 
   elements.photoStripDrag.addEventListener("pointerdown", (event) => {
@@ -2311,7 +2401,7 @@
     }
 
     try {
-      const settingsSaved = await pendingSettingsSave;
+      const settingsSaved = await flushScheduledSettingsSave();
       if (!settingsSaved) {
         setMessage(elements.dashboardStatus, "A última alteração não foi salva. Verifique a conexão antes de sair.", "error");
         return;
@@ -2327,6 +2417,10 @@
     } catch (error) {
       setMessage(elements.dashboardStatus, `Falha de conexão ao sair: ${messageForError(error)}`, "error");
     }
+  });
+
+  window.addEventListener("pagehide", () => {
+    flushScheduledSettingsSave();
   });
 
   elements.addGoal.addEventListener("click", () => {
@@ -2348,6 +2442,7 @@
       const goal = goals[selectedGoalIndex];
       if (goal) {
         goal[field.dataset.goalDetailField] = field.value;
+        scheduleSettingsSave();
       }
     });
     field.addEventListener("change", () => {

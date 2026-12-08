@@ -1011,11 +1011,13 @@
       font: 600 12px system-ui, sans-serif;
     }
 
-    .dashboard-status:not([data-kind="error"]) {
+    .dashboard-status:not([data-kind="error"]):not([data-kind="pending"]):not([data-kind="success"]) {
       display: none;
     }
 
-    .dashboard-status[data-kind="error"] {
+    .dashboard-status[data-kind="error"],
+    .dashboard-status[data-kind="pending"],
+    .dashboard-status[data-kind="success"] {
       position: fixed;
       top: auto;
       right: 16px;

@@ -4,7 +4,7 @@ O PDI usa o Supabase para autenticação, preferências e fotos. A senha nunca f
 
 ## 1. Preparar o projeto Supabase
 
-1. No SQL Editor do seu projeto existente, execute [`supabase/setup.sql`](./supabase/setup.sql). Se já configurou o projeto anteriormente, execute o script novamente para adicionar as colunas usadas pelas metas, organizador e agenda manual.
+1. No SQL Editor do seu projeto existente, execute [`supabase/setup.sql`](./supabase/setup.sql). Se já configurou o projeto anteriormente, execute o script novamente para adicionar as colunas usadas pelas metas, melhorias, organizador e agenda manual.
 2. Em Authentication → Settings → User Signups, desative “Allow new users to sign up”. Em Authentication → Users, crie apenas a conta que será usada no PDI.
 3. Copie o UUID dessa conta em Authentication → Users e, no SQL Editor, execute a consulta abaixo substituindo `UUID_DA_CONTA` pelo UUID real:
 
@@ -29,7 +29,7 @@ O `index.html` restringe scripts e conexões com uma política CSP e fixa o clie
 
 ## 3. Usar o PDI
 
-Entre com a única conta criada no Supabase. A tela inicial aparece primeiro; role para baixo para acessar o painel. O disco é decorativo. Clique no contador da tela inicial ou do painel para escolher a data final do contrato; ambos usam a mesma data. O objetivo é exibido como texto somente leitura. No painel “Metas”, adicione, edite, conclua ou remova metas; elas são salvas na conta. Clique em “Adicionar fotos” ou em um espaço vazio do mural para enviar imagens. O objetivo, a data, as metas e as fotos ficam no projeto Supabase e continuam disponíveis após recarregar a página.
+Entre com a mesma conta do Supabase em cada navegador ou dispositivo. A tela inicial aparece primeiro; role para baixo para acessar o painel. O disco é decorativo. Clique no contador da tela inicial ou do painel para escolher a data final do contrato; ambos usam a mesma data. O objetivo é exibido como texto somente leitura. No painel “Metas”, adicione, edite, conclua ou remova metas; elas são salvas na conta. As respostas em “Melhorias” também são salvas automaticamente. Aguarde a confirmação “Alterações salvas.” antes de fechar ou atualizar a página. Clique em “Adicionar fotos” ou em um espaço vazio do mural para enviar imagens. O objetivo, a data, as metas, as melhorias e as fotos ficam no projeto Supabase e continuam disponíveis após recarregar a página.
 
 O bucket aceita imagens JPEG, PNG, WebP, GIF e AVIF de até 10 MB. O bucket é privado e as imagens são exibidas por URLs assinadas temporárias.
 

@@ -31,6 +31,7 @@ create table if not exists public.pdi_settings (
   objective text not null default '',
   contract_end_date date,
   goals jsonb,
+  improvements jsonb not null default '[]'::jsonb,
   demands jsonb not null default '[]'::jsonb,
   on_calls jsonb not null default '[]'::jsonb,
   daily_notes jsonb not null default '[]'::jsonb,
@@ -41,6 +42,9 @@ create table if not exists public.pdi_settings (
 
 alter table public.pdi_settings
   add column if not exists goals jsonb;
+
+alter table public.pdi_settings
+  add column if not exists improvements jsonb not null default '[]'::jsonb;
 
 alter table public.pdi_settings
   add column if not exists demands jsonb not null default '[]'::jsonb;
