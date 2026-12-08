@@ -1,0 +1,41 @@
+name: Publish PDI to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+      - name: Assemble website
+        run: |
+          mkdir -p _site/img
+          cp index.html _site/
+          cp -r fonts js _site/
+          cp img/halftone-background.svg img/contador-home.png img/disco-novo-platter.png img/disco-novo-center.png img/disco-novo-needle.png img/fotos.png img/camera.png img/fotos2.png _site/img/
+      - name: Upload website artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - name: Deploy website
+        id: deployment
+        uses: actions/deploy-pages@v4

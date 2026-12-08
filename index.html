@@ -1,0 +1,3728 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff2bd">
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data: https://hlmigdhjsruhofoznbwp.supabase.co; font-src 'self'; connect-src 'self' https://hlmigdhjsruhofoznbwp.supabase.co wss://hlmigdhjsruhofoznbwp.supabase.co; form-action 'self'; upgrade-insecure-requests">
+  <title>PDI — everything I want wants me more</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --cream: #fff2bd;
+      --pink: #f74c9b;
+    }
+
+    @font-face {
+      font-family: "Carlson script";
+      src: url("fonts/Carlson-script.woff") format("woff");
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      width: 100%;
+      min-width: 320px;
+      min-height: 100%;
+      margin: 0;
+    }
+
+    body {
+      overflow-x: hidden;
+      overflow-y: auto;
+      background: var(--cream);
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    .home {
+      position: relative;
+      width: 100%;
+      height: 100svh;
+      min-height: 400px;
+      overflow: hidden;
+      isolation: isolate;
+      background: var(--cream);
+    }
+
+    .halftone {
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      background-image:
+        radial-gradient(circle, rgb(243 193 174 / 78%) 0 3px, transparent 3.5px),
+        radial-gradient(circle, rgb(243 193 174 / 78%) 0 3px, transparent 3.5px);
+      background-size: 20px 20px;
+      background-position: 0 0, 10px 10px;
+      -webkit-mask-image: none;
+      mask-image: none;
+      pointer-events: none;
+    }
+
+    .headline {
+      position: absolute;
+      z-index: 1;
+      top: 2.5%;
+      left: 2%;
+      margin: 0;
+      color: var(--pink);
+      font-family: "Carlson script", "Playball", cursive;
+      font-size: clamp(42px, min(5.2vw, 10vh), 118px);
+      font-style: normal;
+      font-weight: 400;
+      letter-spacing: -0.03em;
+      line-height: 1.42;
+      transform: scaleX(1.11);
+      transform-origin: left top;
+      white-space: nowrap;
+    }
+
+    .home-counter {
+      position: absolute;
+      z-index: 2;
+      top: 33.4%;
+      left: 2.8%;
+      width: clamp(280px, 27vw, 360px);
+      color: var(--pink);
+    }
+
+    .home-goal-progress {
+      position: absolute;
+      z-index: 2;
+      bottom: 4%;
+      left: 2.8%;
+      width: clamp(280px, 27vw, 360px);
+      padding: 12px 16px;
+      border: 1px solid rgb(247 76 155 / 38%);
+      border-radius: 14px;
+      background: rgb(255 250 227 / 94%);
+      box-shadow: 0 4px 14px rgb(112 90 66 / 10%);
+      color: #705a42;
+    }
+
+    .home-goal-progress h2 {
+      margin: 0;
+      color: var(--pink);
+      font: 400 25px / 1.15 "Carlson script", "Playball", cursive;
+    }
+
+    .home-goal-progress-count {
+      margin: 7px 0;
+      font: 600 13px / 1.3 system-ui, sans-serif;
+    }
+
+    .home-goal-progress-count strong {
+      color: var(--pink);
+      font-size: 15px;
+    }
+
+    .home-goal-progress-bar {
+      height: 7px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: rgb(247 76 155 / 18%);
+    }
+
+    .home-goal-progress-fill {
+      display: block;
+      width: 0;
+      height: 100%;
+      border-radius: inherit;
+      background: var(--pink);
+      transition: width 180ms ease;
+    }
+
+    .home-goal-progress-note {
+      margin: 7px 0 0;
+      color: #795b44;
+      font: 12px / 1.35 system-ui, sans-serif;
+    }
+
+    .home-notes-trigger {
+      position: absolute;
+      z-index: 5;
+      right: clamp(18px, 3vw, 38px);
+      bottom: 4%;
+      display: grid;
+      width: 48px;
+      height: 48px;
+      padding: 0;
+      place-items: center;
+      border: 1px solid rgb(35 48 67 / 18%);
+      border-radius: 50%;
+      background: #fffaf0;
+      box-shadow: 0 4px 14px rgb(22 29 42 / 16%);
+      color: #253044;
+      cursor: pointer;
+    }
+
+    .home-notes-trigger svg {
+      width: 23px;
+      height: 23px;
+      fill: none;
+      stroke: currentColor;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-width: 1.8;
+    }
+
+    .home-notes-trigger:hover {
+      background: #e8f4ed;
+      transform: translateY(-2px);
+    }
+
+    .home-notes-trigger:focus-visible {
+      outline: 3px solid #73d3c2;
+      outline-offset: 3px;
+    }
+
+    .home-counter-widget {
+      position: relative;
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: inherit;
+      cursor: pointer;
+      font: inherit;
+      text-align: left;
+    }
+
+    .home-counter-widget-wrap {
+      position: relative;
+      width: 100%;
+    }
+
+    .home-counter-art {
+      display: block;
+      width: 100%;
+      height: auto;
+      user-select: none;
+      pointer-events: none;
+    }
+
+    .home-countdown-digits {
+      position: absolute;
+      top: 21.52%;
+      left: 0;
+      width: 89.3%;
+      height: 64.56%;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 4.4%;
+      align-items: center;
+      justify-items: center;
+      pointer-events: none;
+    }
+
+    .home-countdown-digits > span {
+      display: grid;
+      place-items: center;
+    }
+
+    .home-countdown-value {
+      display: inline-block;
+      color: var(--pink);
+      font: 600 var(--home-countdown-font-size, clamp(52px, 6.2vw, 72px)) / 1 "Arial Narrow", "Bahnschrift Condensed", "Roboto Condensed", sans-serif;
+      font-stretch: condensed;
+      letter-spacing: -0.04em;
+      transform: scaleX(0.7);
+      -webkit-text-stroke: 0.45px currentColor;
+    }
+
+    .home-counter-date {
+      position: absolute;
+      top: 21.52%;
+      left: 0;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .home-counter-widget:focus-visible {
+      outline: 3px solid rgb(247 76 155 / 55%);
+      outline-offset: 3px;
+      border-radius: 10px;
+    }
+
+    .record {
+      position: absolute;
+      z-index: 0;
+      top: 0;
+      right: 0;
+      display: block;
+      width: min(100vw, max(177.8svh, 711px));
+      aspect-ratio: 1366 / 768;
+      user-select: none;
+      pointer-events: none;
+    }
+
+    .record img {
+      position: absolute;
+      top: 0;
+      right: 0;
+      display: block;
+      width: 100%;
+      height: auto;
+      user-select: none;
+      pointer-events: none;
+    }
+
+    .record-trigger {
+      position: absolute;
+      z-index: 3;
+      top: 53.52%;
+      left: 66.76%;
+      width: 52%;
+      aspect-ratio: 1;
+      padding: 0;
+      transform: translate(-50%, -50%);
+      border: 0;
+      border-radius: 50%;
+      background: transparent;
+      cursor: pointer;
+      pointer-events: auto;
+    }
+
+    .record-trigger:focus-visible {
+      outline: 3px solid rgb(247 76 155 / 70%);
+      outline-offset: 3px;
+    }
+
+    .record-platter {
+      z-index: 0;
+      transform-origin: 66.76% 53.52%;
+      animation: spin 10s linear infinite;
+    }
+
+    .record-center {
+      z-index: 1;
+    }
+
+    .record-needle {
+      z-index: 2;
+      transform: translateY(-1.5vw);
+    }
+
+    .auth-screen {
+      position: relative;
+      display: grid;
+      width: 100%;
+      height: 100svh;
+      min-height: 500px;
+      overflow: hidden;
+      isolation: isolate;
+      place-items: center;
+      padding: 24px;
+      background: var(--cream);
+    }
+
+    .auth-card {
+      width: min(100%, 410px);
+      padding: clamp(28px, 6vw, 48px);
+      border: 1px solid rgb(128 88 47 / 15%);
+      border-radius: 22px;
+      background: rgb(255 250 227 / 94%);
+      box-shadow: 0 22px 65px rgb(112 75 37 / 13%);
+    }
+
+    .auth-card h1 {
+      margin: 0 0 8px;
+      color: var(--pink);
+      font: 400 clamp(38px, 8vw, 54px) / 1.15 "Carlson script", "Playball", cursive;
+      text-align: center;
+    }
+
+    .auth-intro {
+      margin: 0 0 28px;
+      color: #705d46;
+      font: 15px / 1.5 system-ui, sans-serif;
+      text-align: center;
+    }
+
+    .auth-form {
+      display: grid;
+      gap: 16px;
+    }
+
+    .auth-form label {
+      display: grid;
+      gap: 7px;
+      color: #604d39;
+      font: 600 13px / 1.3 system-ui, sans-serif;
+    }
+
+    .auth-form input {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 12px;
+      border: 1px solid #d5c4a4;
+      border-radius: 10px;
+      background: #fffdf6;
+      color: #473b2d;
+      font: 16px system-ui, sans-serif;
+    }
+
+    .auth-form input:focus-visible,
+    .auth-form button:focus-visible,
+    .dashboard button:focus-visible {
+      outline: 3px solid rgb(247 76 155 / 55%);
+      outline-offset: 3px;
+    }
+
+    .auth-form button,
+    .dashboard button {
+      border: 0;
+      cursor: pointer;
+    }
+
+    .auth-submit {
+      min-height: 48px;
+      margin-top: 5px;
+      border-radius: 12px;
+      background: var(--pink);
+      color: white;
+      font: 700 15px system-ui, sans-serif;
+    }
+
+    .auth-submit:disabled {
+      cursor: not-allowed;
+      opacity: 0.6;
+    }
+
+    .auth-status,
+    .dashboard-status {
+      min-height: 1.4em;
+      margin: 14px 0 0;
+      color: #795b44;
+      font: 13px / 1.45 system-ui, sans-serif;
+      overflow-wrap: anywhere;
+    }
+
+    .auth-status[data-kind="error"],
+    .dashboard-status[data-kind="error"] {
+      color: #a02049;
+    }
+
+    .auth-status[data-kind="success"],
+    .dashboard-status[data-kind="success"] {
+      color: #386e45;
+    }
+
+    .dashboard {
+      position: relative;
+      width: 100%;
+      min-height: 100svh;
+      overflow-x: clip;
+      isolation: isolate;
+      padding: clamp(20px, 3vw, 38px);
+      background: var(--cream);
+    }
+
+    .dashboard > .halftone {
+      position: absolute;
+    }
+
+    .dashboard-topbar {
+      position: absolute;
+      z-index: 8;
+      top: clamp(16px, 2vw, 25px);
+      right: clamp(18px, 3vw, 38px);
+      display: flex;
+      gap: 9px;
+    }
+
+    .dashboard-topbar button {
+      padding: 8px 13px;
+      border: 1px solid rgb(122 86 52 / 22%) !important;
+      border-radius: 999px;
+      background: rgb(255 250 227 / 88%);
+      color: #705a42;
+      font: 600 12px system-ui, sans-serif;
+    }
+
+    .goal-heading {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: clamp(12px, 2vw, 24px);
+      width: min(1120px, 100%);
+      min-height: 80px;
+      margin: 0 auto;
+      padding-right: 180px;
+    }
+
+    .goal-star {
+      flex: 0 0 auto;
+      width: clamp(48px, 6vw, 75px);
+      height: clamp(48px, 6vw, 75px);
+      object-fit: contain;
+    }
+
+    .objective-input {
+      display: block;
+      width: 100%;
+      height: 106px;
+      min-height: 106px;
+      overflow: hidden;
+      resize: none;
+      border: 0;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--pink);
+      font: 400 clamp(27px, 3.2vw, 43px) / 1.15 "Carlson script", "Playball", cursive;
+    }
+
+    .dashboard-status {
+      position: absolute;
+      top: 100%;
+      left: calc(clamp(48px, 6vw, 75px) + clamp(12px, 2vw, 24px));
+      z-index: 4;
+      margin: 0;
+    }
+
+    .dashboard-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(250px, 0.75fr);
+      align-items: center;
+      gap: clamp(20px, 4vw, 52px);
+      width: min(1120px, 100%);
+      margin: clamp(24px, 4vh, 42px) auto 0;
+    }
+
+    .corkboard {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1.55;
+      max-height: calc(100svh - 205px);
+      min-height: 270px;
+      overflow: hidden;
+      border: clamp(9px, 1.3vw, 16px) solid #fff0a8;
+      border-radius: 3px;
+      background:
+        radial-gradient(ellipse at 9% 12%, rgb(255 255 255 / 12%), transparent 42%),
+        repeating-linear-gradient(3deg, rgb(81 48 25 / 8%) 0 2px, transparent 2px 6px),
+        linear-gradient(135deg, #bd8d5c, #a96f3d 58%, #b9814c);
+      box-shadow: 0 12px 28px rgb(89 58 33 / 17%);
+    }
+
+    .photo-grid {
+      position: absolute;
+      inset: 12px 9% 12px 12px;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      grid-auto-rows: minmax(95px, 1fr);
+      align-content: start;
+      gap: clamp(5px, 1vw, 13px);
+      overflow: auto;
+      padding: 6px 6px 24px;
+      scrollbar-color: #9c673d transparent;
+      scrollbar-width: thin;
+    }
+
+    .photo-card {
+      position: relative;
+      display: flex;
+      align-self: center;
+      justify-self: center;
+      flex-direction: column;
+      width: min(100%, 116px);
+      aspect-ratio: 0.76;
+      margin: 0;
+      padding: 6px 6px 17px;
+      transform: rotate(var(--tilt, 0deg));
+      background: #fffdf4;
+      box-shadow: 0 4px 9px rgb(47 30 18 / 27%);
+    }
+
+    button.photo-card {
+      color: #70563e;
+      font: 600 10px system-ui, sans-serif;
+    }
+
+    button.photo-card:hover {
+      z-index: 3;
+      transform: rotate(0) scale(1.05);
+    }
+
+    .photo-card img,
+    .photo-placeholder {
+      display: block;
+      flex: 1 1 auto;
+      width: 100%;
+      min-height: 0;
+      object-fit: cover;
+    }
+
+    .photo-placeholder {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(180deg, #c0e8f7 0 57%, #bddc72 58% 72%, #78a92a 73% 100%);
+    }
+
+    .photo-placeholder::before {
+      position: absolute;
+      top: 18%;
+      left: 18%;
+      width: 38%;
+      height: 17%;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 13px 4px 0 -2px #fff, 23px 1px 0 -5px #fff;
+      content: "";
+    }
+
+    .photo-add-label {
+      display: grid;
+      flex: 0 0 13px;
+      place-items: end center;
+      width: 100%;
+      padding-top: 2px;
+      color: #8d7154;
+      font: 600 8px / 1 system-ui, sans-serif;
+    }
+
+    .pin {
+      position: absolute;
+      z-index: 4;
+      width: clamp(28px, 4.5vw, 50px);
+      height: auto;
+      pointer-events: none;
+    }
+
+    .pin-one {
+      top: 4%;
+      left: 39%;
+      transform: rotate(-9deg);
+    }
+
+    .pin-two {
+      top: 41%;
+      left: 54%;
+      transform: rotate(8deg);
+    }
+
+    .pin-three {
+      top: 8%;
+      left: 72%;
+      transform: rotate(13deg);
+    }
+
+    .memory-wordmark {
+      position: absolute;
+      z-index: 3;
+      top: 17%;
+      right: 1%;
+      width: 8%;
+      max-height: 68%;
+      object-fit: contain;
+      pointer-events: none;
+    }
+
+    .typewriter {
+      position: absolute;
+      z-index: 4;
+      top: -3%;
+      right: -2%;
+      width: 16%;
+      pointer-events: none;
+    }
+
+    .add-photos {
+      position: absolute;
+      z-index: 6;
+      bottom: 8px;
+      left: 9px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: #fff2bd;
+      box-shadow: 0 2px 8px rgb(47 30 18 / 22%);
+      color: #78573c;
+      font: 700 11px system-ui, sans-serif;
+    }
+
+    .counter-panel {
+      display: grid;
+      justify-items: center;
+      width: 100%;
+      max-width: 430px;
+      margin-inline: auto;
+    }
+
+    .counter-widget-wrap {
+      position: relative;
+      width: 100%;
+    }
+
+    .counter-widget {
+      position: relative;
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: inherit;
+      cursor: pointer;
+      font: inherit;
+      text-align: left;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .counter-art {
+      display: block;
+      width: 100%;
+      height: auto;
+      user-select: none;
+      pointer-events: none;
+    }
+
+    .countdown-digits {
+      position: absolute;
+      top: 35%;
+      right: 7.5%;
+      bottom: 15%;
+      left: 7.5%;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-rows: repeat(2, minmax(0, 1fr));
+      align-items: center;
+      justify-items: center;
+      color: #755f47;
+      font: 700 clamp(25px, 3.7vw, 44px) / 1 system-ui, sans-serif;
+      letter-spacing: 0.02em;
+      pointer-events: none;
+    }
+
+    .counter-date {
+      position: absolute;
+      top: 35%;
+      left: 7.5%;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .counter-widget:focus-visible {
+      outline: 3px solid rgb(247 76 155 / 55%);
+      outline-offset: 3px;
+      border-radius: 12px;
+    }
+
+    .counter-help {
+      min-height: 1.4em;
+      margin: 8px 0 0;
+      color: #705a42;
+      font: 13px / 1.4 system-ui, sans-serif;
+      text-align: center;
+    }
+
+    @media (max-width: 760px) {
+      .goal-heading {
+        min-height: 112px;
+        padding-right: 0;
+      }
+
+      .dashboard-topbar {
+        top: auto;
+        bottom: 17px;
+      }
+
+      .dashboard-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 22px;
+        margin-top: 28px;
+      }
+
+      .corkboard {
+        max-height: none;
+      }
+
+      .counter-panel {
+        width: min(78vw, 370px);
+        margin-bottom: 60px;
+      }
+
+      .countdown-digits {
+        font-size: clamp(24px, 7vw, 38px);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .dashboard {
+        padding: 16px;
+      }
+
+      .goal-heading {
+        align-items: flex-start;
+        gap: 9px;
+        min-height: 95px;
+        padding-top: 37px;
+      }
+
+      .goal-star {
+        width: 42px;
+        height: 42px;
+      }
+
+      .objective-input {
+        height: 76px;
+        min-height: 76px;
+        font-size: clamp(24px, 7vw, 32px);
+      }
+
+      .dashboard-status {
+        top: auto;
+        bottom: -19px;
+        left: 51px;
+        font-size: 11px;
+      }
+
+      .dashboard-layout {
+        margin-top: 18px;
+      }
+
+      .photo-grid {
+        inset: 8px 8% 8px 7px;
+        grid-auto-rows: minmax(68px, 1fr);
+        gap: 4px;
+        padding: 4px 4px 23px;
+      }
+
+      .photo-card {
+        padding: 4px 4px 13px;
+      }
+
+      button.photo-card {
+        font-size: 8px;
+      }
+
+      .photo-add-label {
+        flex-basis: 10px;
+        font-size: 7px;
+      }
+
+      .pin {
+        width: 29px;
+      }
+
+      .add-photos {
+        padding: 7px 10px;
+        font-size: 10px;
+      }
+    }
+
+    .dashboard {
+      padding: clamp(14px, 1.8vw, 22px) clamp(18px, 3vw, 38px) 28px;
+    }
+
+    .dashboard > .halftone {
+      inset: 0;
+      background: radial-gradient(circle, rgb(236 163 151 / 58%) 0 5px, transparent 5.5px) 0 0 / 25px 25px;
+      opacity: 0.75;
+      -webkit-mask-image: radial-gradient(ellipse 88% 120% at 0% 100%, #000 0%, transparent 100%);
+      mask-image: radial-gradient(ellipse 88% 120% at 0% 100%, #000 0%, transparent 100%);
+    }
+
+    .dashboard-topbar {
+      top: clamp(14px, 1.8vw, 22px);
+      right: clamp(18px, 3vw, 38px);
+      gap: 7px;
+    }
+
+    .dashboard-topbar button {
+      padding: 7px 12px;
+    }
+
+    .dashboard-topbar button.add-photos {
+      position: static;
+      padding: 7px 12px;
+      border: 0 !important;
+      background: var(--pink);
+      color: #fff;
+      box-shadow: none;
+    }
+
+    .goal-heading {
+      align-items: flex-start;
+      gap: 0;
+      width: min(1100px, 100%);
+      min-height: 90px;
+      padding-right: 180px;
+      margin-top: -9px;
+      margin-left: -8px;
+    }
+
+    .goal-star {
+      width: 35px;
+      height: 35px;
+      margin-top: 23px;
+      margin-left: 14px;
+      background: var(--pink);
+      clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+    }
+
+    .objective-input {
+      width: min(440px, 100%);
+      height: 84px;
+      min-height: 84px;
+      font-size: clamp(28px, 3vw, 36px);
+      line-height: 1.12;
+    }
+
+    .dashboard-status {
+      top: 58px;
+      right: 0;
+      left: auto;
+      width: min(280px, 36vw);
+      margin: 0;
+      font-size: 11px;
+      text-align: right;
+    }
+
+    .memory-layout {
+      position: relative;
+      width: min(1180px, 118%);
+      margin-top: -62px;
+      margin-left: -7.5%;
+    }
+
+    .memory-gallery {
+      display: block;
+    }
+
+    .memory-page {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1366 / 768;
+    }
+
+    .memory-frames {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      display: block;
+      width: 100%;
+      height: 100%;
+      user-select: none;
+      pointer-events: none;
+    }
+
+    .frame-slots {
+      position: absolute;
+      z-index: 2;
+      inset: 0;
+    }
+
+    .photo-slot {
+      position: absolute;
+      display: block;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      border: 0;
+      background: transparent;
+      transform: rotate(4deg);
+      transform-origin: center;
+    }
+
+    figure.photo-slot {
+      z-index: 2;
+    }
+
+    button.photo-slot {
+      z-index: 3;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .photo-slot img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    button.photo-slot.empty::after {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      background: rgb(247 76 155 / 42%);
+      color: #fff;
+      content: "+ foto";
+      font: 700 clamp(8px, 1vw, 12px) / 1 system-ui, sans-serif;
+      opacity: 0;
+      transition: opacity 120ms ease;
+    }
+
+    button.photo-slot.empty:hover::after,
+    button.photo-slot.empty:focus-visible::after {
+      opacity: 1;
+    }
+
+    .memory-character {
+      position: absolute;
+      z-index: 4;
+      right: 5.5%;
+      bottom: 6%;
+      width: 11%;
+      height: auto;
+      pointer-events: none;
+    }
+
+    .add-photos {
+      position: static;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: var(--pink);
+      color: #fff;
+      font: 600 12px system-ui, sans-serif;
+    }
+
+    .dashboard-status:not([data-kind="error"]) {
+      display: none;
+    }
+
+    .dashboard-status[data-kind="error"] {
+      position: fixed;
+      top: auto;
+      right: 16px;
+      bottom: 16px;
+      left: auto;
+      z-index: 20;
+      width: min(400px, calc(100vw - 32px));
+      margin: 0;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: #fffaf0;
+      box-shadow: 0 4px 16px rgb(65 45 30 / 18%);
+      text-align: left;
+    }
+
+    .dashboard-footer {
+      position: relative;
+      z-index: 5;
+      display: flex;
+      justify-content: flex-end;
+      width: min(1180px, 100%);
+      margin: 0 auto;
+      padding: 0 12px 18px;
+    }
+
+    .dashboard-footer button {
+      padding: 7px 12px;
+      border: 1px solid rgb(122 86 52 / 22%);
+      border-radius: 999px;
+      background: rgb(255 250 227 / 88%);
+      color: #705a42;
+      font: 600 12px system-ui, sans-serif;
+    }
+
+    @media (max-width: 760px) {
+      .dashboard {
+        padding: 16px 16px 28px;
+      }
+
+      .dashboard-topbar {
+        top: auto;
+        bottom: 16px;
+        right: 16px;
+      }
+
+      .goal-heading {
+        min-height: 100px;
+        padding-right: 0;
+      }
+
+      .goal-star {
+        width: 40px;
+        height: 40px;
+        margin-top: 14px;
+      }
+
+      .objective-input {
+        width: min(440px, 100%);
+        height: 76px;
+        min-height: 76px;
+        font-size: clamp(24px, 6vw, 32px);
+      }
+
+      .dashboard-status {
+        top: auto;
+        right: 0;
+        bottom: -17px;
+        width: min(280px, 58vw);
+        font-size: 10px;
+      }
+
+      .memory-layout {
+        width: 125%;
+        margin-top: -30px;
+        margin-left: -12.5%;
+      }
+    }
+
+    .dashboard {
+      min-height: 100svh;
+      padding: 0;
+      background: #fff9dc;
+    }
+
+    .dashboard > .halftone {
+      z-index: 0;
+      inset: 0;
+      background: url("img/halftone-background.svg") center / cover no-repeat;
+      -webkit-mask-image: none;
+      mask-image: none;
+    }
+
+    .dashboard-art {
+      position: absolute;
+      z-index: 1;
+      inset: 0;
+      --camera-position-x: clamp(3svh, calc(42vw - 465px), 27svh);
+      --photo-strip-offset: 0svh;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .dashboard-art img {
+      position: absolute;
+      display: block;
+      width: auto;
+      max-width: none;
+      height: auto;
+      user-select: none;
+      pointer-events: none;
+    }
+
+    .photo-strip-art {
+      z-index: 2;
+      top: calc(0.6svh + var(--photo-strip-offset));
+      left: calc(var(--camera-position-x) - 61.5svh);
+      height: 68svh !important;
+    }
+
+    .photo-strip-drag {
+      position: absolute;
+      z-index: 2;
+      top: calc(3.7svh + var(--photo-strip-offset));
+      left: calc(var(--camera-position-x) + 12svh);
+      width: 22.3svh;
+      height: 48.1svh;
+      padding: 0;
+      border: 0;
+      border-radius: 4px;
+      background: transparent;
+      cursor: ns-resize;
+      touch-action: none;
+      pointer-events: auto;
+    }
+
+    .photo-strip-drag[data-dragging="true"] {
+      cursor: grabbing;
+    }
+
+    .photo-strip-drag:focus-visible {
+      outline: 2px solid rgb(247 76 155 / 75%);
+      outline-offset: 3px;
+    }
+
+    .camera-art {
+      z-index: 3;
+      top: -5svh;
+      left: calc(var(--camera-position-x) - 9.2vw);
+      height: 92svh !important;
+    }
+
+    .goal-heading {
+      position: absolute;
+      z-index: 6;
+      top: 20svh;
+      left: 39%;
+      display: flex;
+      align-items: center;
+      gap: 0;
+      width: 52%;
+      max-width: 680px;
+      min-height: 110px;
+      margin: 0;
+      padding: 0;
+    }
+
+    .goal-star {
+      flex: 0 0 40px;
+      width: 40px;
+      height: 40px;
+      margin: 0 12px 0 0;
+      background: #100d0b;
+      transform: translateY(-10px);
+      transform-origin: center;
+      animation: goal-star-spin 8s linear infinite;
+    }
+
+    .objective-input {
+      flex: 1 1 auto;
+      width: auto;
+      height: auto;
+      min-height: 0;
+      margin: 0;
+      overflow: visible;
+      padding: 0;
+      color: #100d0b;
+      font-size: clamp(22px, 4.5svh, 36px);
+      line-height: 1.12;
+      text-align: center;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .goals-decor {
+      position: absolute;
+      z-index: 6;
+      top: 37svh;
+      left: 39%;
+      display: flex;
+      flex-direction: column;
+      width: 50%;
+      max-width: 680px;
+      height: 47svh;
+      min-height: 0;
+      padding: 10px 24px 14px;
+      border: 7px solid rgb(215 150 169 / 62%);
+      border-radius: 42px;
+      background: rgb(255 255 255 / 88%);
+      box-shadow: 0 12px 28px rgb(139 84 104 / 12%);
+      color: #17110e;
+    }
+
+    .goals-label {
+      display: block;
+      flex: 0 0 auto;
+      margin: 8px 0 10px;
+      font: 400 clamp(18px, 2.8vw, 26px) / 1 Impact, "Arial Narrow", sans-serif;
+      letter-spacing: 0.02em;
+      text-align: center;
+    }
+
+    .goal-list {
+      display: grid;
+      flex: 1 1 auto;
+      align-content: start;
+      gap: 4px;
+      min-height: 0;
+      overflow-y: auto;
+      margin: 0;
+      padding: 0 8%;
+      list-style: none;
+      scrollbar-color: #d986a7 transparent;
+      scrollbar-width: thin;
+    }
+
+    .goal-item {
+      display: grid;
+      grid-template-columns: 38px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 8px;
+      min-height: 38px;
+    }
+
+    .goal-toggle,
+    .goal-remove,
+    .goal-add {
+      border: 0;
+      cursor: pointer;
+    }
+
+    .goal-toggle {
+      padding: 0;
+      background: transparent;
+      color: #e486aa;
+      font: 38px / 1 Arial, sans-serif;
+    }
+
+    .goal-item:nth-child(even) .goal-toggle {
+      color: #f27cab;
+    }
+
+    .goal-item.is-complete .goal-toggle {
+      color: #b78399;
+    }
+
+    .goal-title {
+      width: 100%;
+      min-width: 0;
+      padding: 5px 3px;
+      border: 0;
+      border-bottom: 1px solid rgb(215 150 169 / 45%);
+      border-radius: 0;
+      outline: 0;
+      background: transparent;
+      color: #40343a;
+      font: 500 15px / 1.3 system-ui, sans-serif;
+    }
+
+    .goal-title:focus-visible {
+      border-bottom-color: var(--pink);
+      box-shadow: 0 1px 0 var(--pink);
+    }
+
+    .goal-item.is-complete .goal-title {
+      color: #8c7780;
+      text-decoration: line-through;
+    }
+
+    .goal-remove {
+      padding: 5px 7px;
+      border-radius: 50%;
+      background: transparent;
+      color: #947983;
+      font: 20px / 1 system-ui, sans-serif;
+    }
+
+    .goal-remove:hover {
+      background: rgb(247 76 155 / 12%);
+      color: #a02049;
+    }
+
+    .goal-add {
+      flex: 0 0 auto;
+      align-self: center;
+      margin-top: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: #fff0a8;
+      color: #6b5632;
+      font: 600 12px / 1.2 system-ui, sans-serif;
+    }
+
+    .goals-decor button:focus-visible {
+      outline: 2px solid rgb(247 76 155 / 75%);
+      outline-offset: 3px;
+    }
+
+    .goals-sticker {
+      position: absolute;
+      z-index: 7;
+      right: 3.2%;
+      bottom: 5.5%;
+      width: 205px;
+      color: #fff2aa;
+      font: 400 29px / 0.82 "Carlson script", "Playball", cursive;
+      text-align: center;
+      text-shadow:
+        -1px -1px 0 #a84378,
+        1px -1px 0 #a84378,
+        -1px 1px 0 #a84378,
+        1px 1px 0 #a84378,
+        0 3px 0 #c87f9e;
+      transform: rotate(-4deg);
+      pointer-events: none;
+    }
+
+    .goals-sticker span {
+      display: block;
+      white-space: nowrap;
+    }
+
+    .improvements-screen {
+      position: relative;
+      isolation: isolate;
+      width: 100%;
+      min-height: 100svh;
+      overflow: visible;
+      padding: 14svh 24px 48px;
+      background: #fff9dc;
+    }
+
+    .goal-details-screen {
+      background: #fff9dc;
+    }
+
+    .goal-details-screen .improvements-header h1,
+    .goal-details-screen .improvements-star {
+      color: #f74c9b;
+    }
+
+    .goal-details-screen .improvements-header {
+      top: 5%;
+    }
+
+    .goal-details-screen .improvements-halftone {
+      display: none;
+    }
+
+    .improvements-halftone {
+      position: absolute;
+      z-index: 0;
+      inset: 0;
+      background: url("img/halftone-background.svg") center / cover no-repeat;
+      pointer-events: none;
+    }
+
+    .improvements-header {
+      position: absolute;
+      z-index: 2;
+      top: 3.5%;
+      left: 50%;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0;
+      transform: translateX(-50%);
+      white-space: nowrap;
+    }
+
+    .improvements-header h1 {
+      margin: 0;
+      color: #120e0d;
+      font: 400 clamp(34px, 3.8vw, 46px) / 1 "Carlson script", "Playball", cursive;
+    }
+
+    .improvements-star {
+      color: #120e0d;
+      font: 400 clamp(46px, 5.4vw, 64px) / 0.8 Georgia, serif;
+    }
+
+    .improvements-nav {
+      position: absolute;
+      z-index: 5;
+      display: flex;
+      gap: 4px;
+      top: 14px;
+      right: 16px;
+      margin: 0;
+    }
+
+    .improvements-nav button,
+    .dashboard-footer #back-home,
+    .dashboard-footer #open-goal-details {
+      display: grid;
+      width: 40px;
+      height: 40px;
+      padding: 0;
+      border: 0;
+      place-items: center;
+      background: transparent;
+      color: #705a42;
+      cursor: pointer;
+      font: 400 32px / 1 Arial, sans-serif;
+    }
+
+    .improvements-nav button:hover,
+    .dashboard-footer #back-home:hover,
+    .dashboard-footer #open-goal-details:hover {
+      color: #d34f8c;
+    }
+
+    .improvements-nav button:focus-visible,
+    .dashboard-footer #open-goal-details:focus-visible,
+    .improvement-note:focus-visible {
+      outline: 3px solid rgb(247 76 155 / 70%);
+      outline-offset: 3px;
+    }
+
+    .improvements-board {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      overflow: hidden;
+      width: min(86vw, 1400px);
+      height: 74svh;
+      min-height: 0;
+      flex-direction: column;
+      gap: 10px;
+      padding: 20px;
+      margin: 0 auto 28px;
+      border: 7px solid #f6dc68;
+      border-radius: 38px;
+      background: #fff3b0;
+      box-shadow: 0 12px 28px rgb(139 84 104 / 12%);
+      color: #17110e;
+    }
+
+    .improvements-headings,
+    .improvements-row {
+      display: grid;
+      grid-template-columns: 42px repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .improvements-headings {
+      flex: 0 0 52px;
+      align-items: end;
+      padding: 0 4px 10px;
+      border-bottom: 1px solid rgb(215 150 169 / 38%);
+    }
+
+    .improvements-list {
+      display: flex;
+      min-height: 0;
+      flex: 1 1 auto;
+      flex-direction: column;
+      overflow-y: auto;
+      scrollbar-color: rgb(215 150 169 / 55%) transparent;
+      scrollbar-width: thin;
+    }
+
+    .improvements-headings h2 {
+      margin: 0;
+      color: #17110e;
+      font: 400 clamp(18px, 2vw, 24px) / 1.05 Impact, "Arial Narrow", sans-serif;
+      text-align: center;
+    }
+
+    .improvements-row {
+      flex: 1 0 145px;
+      min-height: 145px;
+      align-items: stretch;
+      padding: 8px 0;
+      border-bottom: 1px solid rgb(215 150 169 / 24%);
+    }
+
+    .improvements-row:last-of-type {
+      border-bottom: 0;
+    }
+
+    .improvement-row-title {
+      display: grid;
+      grid-column: 1;
+      align-self: center;
+      width: 34px;
+      height: 34px;
+      margin: 0 auto;
+      place-items: center;
+      border-radius: 50%;
+      background: #fff0a8;
+      color: #705a42;
+      font: 700 12px / 1 system-ui, sans-serif;
+    }
+
+    .improvement-row-name {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    .improvement-field {
+      display: flex;
+      min-width: 0;
+      flex-direction: column;
+    }
+
+    .improvement-field label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    .improvement-note {
+      flex: 1 1 auto;
+      width: 100%;
+      min-height: 0;
+      padding: 14px;
+      resize: none;
+      border: 1px solid rgb(215 150 169 / 48%);
+      border-radius: 20px;
+      background: #fff7fa;
+      color: #503246;
+      font: 500 14px / 1.45 system-ui, sans-serif;
+    }
+
+    .add-improvement {
+      flex: 0 0 auto;
+      align-self: center;
+      min-height: 40px;
+      padding: 8px 20px;
+      border: 1px solid rgb(215 150 169 / 55%);
+      border-radius: 999px;
+      background: #f6dc68;
+      color: #705a42;
+      cursor: pointer;
+      font: 700 14px / 1.2 system-ui, sans-serif;
+    }
+
+    .add-improvement:hover {
+      background: #f1d45a;
+    }
+
+    .add-improvement:focus-visible {
+      outline: 3px solid rgb(247 76 155 / 70%);
+      outline-offset: 3px;
+    }
+
+    .pdi-export {
+      display: grid;
+      justify-items: center;
+      gap: 8px;
+      margin: 24px auto 0;
+      padding: 16px 16px 4px;
+      border-top: 1px solid rgb(215 150 169 / 42%);
+      text-align: center;
+    }
+
+    .pdi-download-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 32px;
+      padding: 0 13px;
+      border: 1px solid #e8c1d0;
+      border-radius: 999px;
+      background: #fffafc;
+      color: #a62961;
+      cursor: pointer;
+      font: 650 11px system-ui, sans-serif;
+    }
+
+    .pdi-download-button:hover {
+      background: #fce5ee;
+    }
+
+    .pdi-download-button:focus-visible {
+      outline: 3px solid #f6dc68;
+      outline-offset: 3px;
+    }
+
+    .pdi-export-status {
+      min-height: 0;
+      margin: 0;
+      color: #386e45 !important;
+    }
+
+    .pdi-export-status:empty {
+      display: none;
+    }
+
+    .pdi-export-status[data-kind="error"] {
+      color: #a02049 !important;
+    }
+
+    .improvement-note::placeholder {
+      color: #9a7a87;
+      opacity: 1;
+    }
+
+    .improvement-note:focus-visible {
+      border-color: #d986a7;
+      background: #fff;
+      box-shadow: 0 0 0 3px rgb(247 76 155 / 12%);
+    }
+
+    .goal-details-content {
+      position: relative;
+      z-index: 2;
+      width: min(86vw, 1400px);
+      margin: 0 auto 300px;
+    }
+
+    .goal-details-record {
+      position: absolute;
+      z-index: 1;
+      right: 8px;
+      bottom: 8px;
+      width: clamp(360px, 44vw, 600px);
+      aspect-ratio: 1366 / 768;
+      pointer-events: none;
+    }
+
+    .goal-details-record img {
+      position: absolute;
+      inset: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .goal-details-record-platter {
+      transform-origin: 66.76% 53.52%;
+      animation: spin 10s linear infinite;
+    }
+
+    .goal-details-prompt {
+      margin: 0 0 12px;
+      color: #705a42;
+      font: 700 14px / 1.3 system-ui, sans-serif;
+    }
+
+    .goal-details-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .goal-details-choice {
+      max-width: 100%;
+      min-height: 40px;
+      padding: 8px 18px;
+      overflow-wrap: anywhere;
+      border: 1px solid rgb(215 150 169 / 55%);
+      border-radius: 999px;
+      background: #fff3b0;
+      color: #705a42;
+      cursor: pointer;
+      font: 700 14px / 1.2 system-ui, sans-serif;
+    }
+
+    .goal-details-choice[aria-pressed="true"] {
+      border-color: #f74c9b;
+      background: #f74c9b;
+      color: #fff;
+    }
+
+    .goal-details-choice:focus-visible {
+      outline: 3px solid rgb(247 76 155 / 70%);
+      outline-offset: 3px;
+    }
+
+    .goal-details-empty {
+      margin: 0 0 24px;
+      color: #705a42;
+      font: 14px / 1.5 system-ui, sans-serif;
+    }
+
+    .goal-details-form {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px 12px;
+    }
+
+    .goal-details-form h2 {
+      grid-column: 1 / -1;
+      margin: 0;
+      color: #705a42;
+      font: 400 clamp(24px, 2.8vw, 34px) / 1.1 "Carlson script", "Playball", cursive;
+    }
+
+    .goal-details-form .improvement-field {
+      gap: 8px;
+    }
+
+    .goal-details-form .improvement-field label {
+      position: static;
+      width: auto;
+      height: auto;
+      overflow: visible;
+      color: #f74c9b;
+      font: 400 clamp(22px, 2.4vw, 30px) / 1.1 "Carlson script", "Playball", cursive;
+      clip-path: none;
+      white-space: normal;
+    }
+
+    .goal-details-form .improvement-field label::before {
+      display: inline-block;
+      margin-right: 8px;
+      content: "✦";
+      font: 400 1em / 1 Georgia, serif;
+      vertical-align: middle;
+    }
+
+    .goal-details-form .improvement-note {
+      flex: 0 0 auto;
+      min-height: 150px;
+      border: 5px solid #f74c9b;
+      border-radius: 30px;
+      background: #f8bfd0;
+      color: #503246;
+    }
+
+    @media (max-width: 760px) {
+      .improvements-screen {
+        height: auto;
+        min-height: 100svh;
+        overflow: visible;
+        padding: 92px 16px 24px;
+      }
+
+      .improvements-header {
+        top: 12px;
+        gap: 6px;
+        max-width: calc(100% - 28px);
+      }
+
+      .goal-details-screen .improvements-header {
+        top: 20px;
+      }
+
+      .improvements-header h1 {
+        font-size: clamp(30px, 8vw, 42px);
+      }
+
+      .improvements-star {
+        font-size: 42px;
+      }
+
+      .improvements-nav {
+        top: 56px;
+        right: 16px;
+      }
+
+      .improvements-board {
+        position: relative;
+        inset: auto;
+        left: auto;
+        overflow: visible;
+        height: auto;
+        gap: 12px;
+        width: min(620px, 100%);
+        margin: 8px auto 24px;
+        padding: 14px;
+        transform: none;
+        border-width: 5px;
+        border-radius: 28px;
+      }
+
+      .improvements-list {
+        min-height: auto;
+        flex: 0 0 auto;
+        overflow: visible;
+      }
+
+      .improvements-headings {
+        display: none;
+      }
+
+      .improvements-row {
+        flex: 0 0 auto;
+        min-height: 0;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 10px;
+        padding: 14px;
+        border: 1px solid rgb(215 150 169 / 34%);
+        border-radius: 24px;
+        background: rgb(255 255 255 / 58%);
+      }
+
+      .improvement-row-title {
+        display: flex;
+        width: auto;
+        height: auto;
+        justify-content: flex-start;
+        margin: 0 0 2px;
+        background: transparent;
+        color: #705a42;
+      }
+
+      .improvement-index {
+        display: none;
+      }
+
+      .improvement-row-name {
+        position: static;
+        width: auto;
+        height: auto;
+        overflow: visible;
+        clip-path: none;
+        color: #705a42;
+        font: 700 12px / 1.2 system-ui, sans-serif;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .goal-details-content {
+        width: min(620px, 100%);
+      }
+
+      .goal-details-record {
+        right: 4px;
+        bottom: 4px;
+        width: min(420px, 96vw);
+      }
+
+      .goal-details-list {
+        gap: 8px;
+      }
+
+      .goal-details-form {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+      }
+
+      .goal-details-form h2 {
+        grid-column: 1;
+      }
+
+      .goal-details-form .improvement-note {
+        min-height: 110px;
+        border-radius: 24px;
+      }
+
+      .improvement-field {
+        gap: 6px;
+      }
+
+      .improvement-field label {
+        position: static;
+        width: auto;
+        height: auto;
+        overflow: visible;
+        color: #59454f;
+        font: 600 12px / 1.2 system-ui, sans-serif;
+        clip-path: none;
+        white-space: normal;
+      }
+
+      .improvement-note {
+        flex: 0 0 auto;
+        min-height: 72px;
+        padding: 12px 14px;
+        border-radius: 16px;
+      }
+
+      .add-improvement {
+        width: min(100%, 300px);
+      }
+    }
+
+    .memory-layout {
+      position: absolute;
+      z-index: 4;
+      top: 37.2svh;
+      left: 61.2svh;
+      width: 69svh;
+      height: 47svh;
+      min-height: 310px;
+      display: none;
+      overflow-x: auto;
+      overflow-y: hidden;
+      margin: 0;
+      scrollbar-width: none;
+      scroll-snap-type: x mandatory;
+    }
+
+    .memory-layout::-webkit-scrollbar {
+      display: none;
+    }
+
+    .memory-layout:focus-visible {
+      outline: 2px solid rgb(247 76 155 / 70%);
+      outline-offset: 3px;
+    }
+
+    .memory-gallery {
+      position: relative;
+      display: flex;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .memory-page {
+      position: relative;
+      flex: 0 0 100%;
+      width: 100%;
+      height: 76.15svh;
+      scroll-snap-align: start;
+    }
+
+    .memory-frames {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      display: block;
+      width: 100%;
+      height: 100%;
+      user-select: none;
+      pointer-events: none;
+    }
+
+    .frame-slots {
+      position: absolute;
+      z-index: 2;
+      inset: 0;
+    }
+
+    .photo-slot {
+      position: absolute;
+      display: block;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      border: 0;
+      background: transparent;
+    }
+
+    figure.photo-slot {
+      z-index: 2;
+    }
+
+    button.photo-slot {
+      z-index: 3;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .photo-slot img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    button.photo-slot.empty::after {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      background: rgb(247 76 155 / 42%);
+      color: #fff;
+      content: "+ foto";
+      font: 700 clamp(8px, 1vw, 12px) / 1 system-ui, sans-serif;
+      opacity: 0;
+      transition: opacity 120ms ease;
+    }
+
+    button.photo-slot.empty:hover::after,
+    button.photo-slot.empty:focus-visible::after {
+      opacity: 1;
+    }
+
+    .dashboard-footer {
+      position: absolute;
+      z-index: 8;
+      top: 14px;
+      right: 16px;
+      display: flex;
+      gap: 7px;
+      width: auto;
+      margin: 0;
+      padding: 0;
+    }
+
+    .dashboard-footer button {
+      padding: 6px 10px;
+      border: 1px solid rgb(122 86 52 / 24%);
+      border-radius: 999px;
+      background: rgb(255 250 227 / 85%);
+      color: #705a42;
+      font: 600 11px system-ui, sans-serif;
+    }
+
+    @media (max-width: 760px) {
+      .dashboard {
+        min-height: 110svh;
+      }
+
+      .dashboard-art {
+        --camera-position-x: -5vw;
+        bottom: -14svh;
+      }
+
+      .photo-strip-art {
+        top: calc(85svh + var(--photo-strip-offset));
+        left: calc(var(--camera-position-x) - 24svh);
+        height: 35svh !important;
+      }
+
+      .photo-strip-drag {
+        top: calc(85.8svh + var(--photo-strip-offset));
+        left: calc(var(--camera-position-x) + 15.4svh);
+        width: 11.3svh;
+        height: 29.8svh;
+      }
+
+      .camera-art {
+        top: auto;
+        left: var(--camera-position-x);
+        bottom: 14svh;
+        height: 43svh !important;
+      }
+
+      .goal-heading {
+        top: 16svh;
+        left: 8vw;
+        width: 84vw;
+        min-height: 92px;
+      }
+
+      .goal-star {
+        flex-basis: 28px;
+        width: 28px;
+        height: 28px;
+        margin-right: 8px;
+      }
+
+      .objective-input {
+        height: auto;
+        min-height: 0;
+        font-size: clamp(20px, 5vw, 26px);
+      }
+
+      .goals-decor {
+        top: 35svh;
+        left: 8vw;
+        width: 84vw;
+        height: 48svh;
+        min-height: 0;
+        border-width: 5px;
+        border-radius: 28px;
+      }
+
+      .goals-label {
+        margin: 6px 0 8px;
+      }
+
+      .goal-list {
+        gap: 2px;
+        padding: 0 3%;
+      }
+
+      .goal-item {
+        grid-template-columns: 32px minmax(0, 1fr) auto;
+        gap: 5px;
+        min-height: 32px;
+      }
+
+      .goal-toggle {
+        font-size: 30px;
+      }
+
+      .goal-title {
+        font-size: 13px;
+      }
+
+      .goal-add {
+        margin-top: 5px;
+        padding: 6px 12px;
+      }
+
+      .goals-sticker {
+        right: 1%;
+        bottom: 2%;
+        width: 150px;
+        font-size: 22px;
+      }
+
+    }
+
+    @media (max-height: 420px) and (max-width: 760px) {
+      .goal-heading {
+        top: 3svh;
+        min-height: 0;
+      }
+
+      .goal-star {
+        flex-basis: 24px;
+        width: 24px;
+        height: 24px;
+      }
+
+      .objective-input {
+        height: auto;
+        min-height: 0;
+        font-size: clamp(15px, 3vw, 22px);
+      }
+
+      .goals-decor {
+        top: 31svh;
+        height: 64svh;
+      }
+
+      .goals-label {
+        margin: 4px 0;
+        font-size: 18px;
+      }
+
+      .goal-item {
+        grid-template-columns: 24px minmax(0, 1fr) auto;
+        min-height: 24px;
+      }
+
+      .goal-toggle {
+        font-size: 23px;
+      }
+
+      .goal-title {
+        padding: 2px;
+        font-size: 11px;
+      }
+
+      .goal-add {
+        margin-top: 3px;
+        padding: 4px 10px;
+        font-size: 10px;
+      }
+
+      .goals-sticker {
+        font-size: 16px;
+      }
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @keyframes goal-star-spin {
+      to {
+        transform: translateY(-10px) rotate(360deg);
+      }
+    }
+
+    @media (max-width: 650px) {
+      .home {
+        min-height: 540px;
+      }
+
+      .home-notes-trigger {
+        top: 24%;
+        right: 4%;
+        bottom: auto;
+        width: 42px;
+        height: 42px;
+      }
+
+      .home-goal-progress {
+        bottom: 4%;
+        left: 4%;
+        width: min(340px, 92vw);
+        padding: 11px 14px;
+      }
+
+      .home-goal-progress h2 {
+        font-size: 22px;
+      }
+
+      .headline {
+        top: 4%;
+        left: 4%;
+        font-size: clamp(38px, 9.8vw, 62px);
+        line-height: 1.25;
+        transform: none;
+      }
+
+      .halftone {
+        inset: -8%;
+      }
+    }
+
+    .demands-screen {
+      min-height: 100svh;
+      overflow-x: hidden;
+      padding: clamp(22px, 4vw, 56px);
+      background: var(--cream);
+      color: #705a42;
+      font-family: system-ui, sans-serif;
+    }
+
+    .demands-shell {
+      width: min(1440px, 100%);
+      margin: 0 auto;
+    }
+
+    .demands-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 40px;
+      padding: 0 14px;
+      border: 1px solid rgb(112 90 66 / 20%);
+      border-radius: 999px;
+      background: rgb(255 250 227 / 92%);
+      color: #705a42;
+      cursor: pointer;
+      font: 600 13px system-ui, sans-serif;
+    }
+
+    .demands-back:hover {
+      background: #fff2bd;
+    }
+
+    .demands-header {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 24px;
+      margin: 36px 0 28px;
+    }
+
+    .demands-eyebrow {
+      margin: 0 0 8px;
+      color: #d34f8c;
+      font: 700 11px / 1.3 system-ui, sans-serif;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .demands-header h1 {
+      margin: 0;
+      color: #f74c9b;
+      font: 400 clamp(38px, 5vw, 64px) / 1.05 "Carlson script", "Playball", cursive;
+    }
+
+    .demands-intro {
+      max-width: 600px;
+      margin: 12px 0 0;
+      color: #795b44;
+      font: 400 14px / 1.6 system-ui, sans-serif;
+    }
+
+    .demand-primary-button,
+    .demand-secondary-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 0 18px;
+      border: 0;
+      border-radius: 11px;
+      cursor: pointer;
+      font: 700 13px system-ui, sans-serif;
+    }
+
+    .demand-primary-button {
+      flex: 0 0 auto;
+      background: #f74c9b;
+      color: white;
+    }
+
+    .demand-primary-button:hover {
+      background: #df3b88;
+    }
+
+    .demand-secondary-button {
+      border: 1px solid rgb(112 90 66 / 24%);
+      background: transparent;
+      color: #705a42;
+    }
+
+    .demand-secondary-button:hover {
+      background: #fff2bd;
+    }
+
+    .demand-primary-button:focus-visible,
+    .demand-secondary-button:focus-visible,
+    .demand-card button:focus-visible,
+    .demand-card select:focus-visible,
+    .demand-field input:focus-visible,
+    .demand-field textarea:focus-visible,
+    .demand-field select:focus-visible {
+      outline: 3px solid #f74c9b;
+      outline-offset: 2px;
+    }
+
+    .demands-status {
+      min-height: 1.4em;
+      margin: 0 0 14px;
+      color: #795b44;
+      font: 13px / 1.4 system-ui, sans-serif;
+    }
+
+    .demands-status[data-kind="error"] {
+      color: #a02049;
+    }
+
+    .demands-status[data-kind="success"] {
+      color: #386e45;
+    }
+
+    .demand-editor {
+      margin: 0 0 24px;
+      padding: clamp(18px, 2.4vw, 28px);
+      border: 3px solid #f6dc68;
+      border-radius: 24px;
+      background: rgb(255 250 227 / 96%);
+      box-shadow: 0 12px 28px rgb(139 84 104 / 12%);
+    }
+
+    .demand-editor h2 {
+      margin: 0 0 18px;
+      color: #f74c9b;
+      font: 400 30px / 1.1 "Carlson script", "Playball", cursive;
+    }
+
+    .demand-form-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .demand-field {
+      display: grid;
+      align-content: start;
+      gap: 7px;
+      min-width: 0;
+      color: #705a42;
+      font: 600 12px / 1.3 system-ui, sans-serif;
+    }
+
+    .demand-field--description {
+      grid-column: 1 / -1;
+    }
+
+    .demand-field input,
+    .demand-field select,
+    .demand-field textarea {
+      width: 100%;
+      min-height: 42px;
+      padding: 10px 12px;
+      border: 1px solid #d5c4a4;
+      border-radius: 9px;
+      background: #fffdf6;
+      color: #503c32;
+      font: 400 14px / 1.4 system-ui, sans-serif;
+    }
+
+    .demand-field textarea {
+      min-height: 82px;
+      resize: vertical;
+    }
+
+    .demand-field input::placeholder,
+    .demand-field textarea::placeholder {
+      color: #9a8772;
+    }
+
+    .demand-form-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .demands-board-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 0 0 14px;
+      color: #795b44;
+      font: 500 12px / 1.4 system-ui, sans-serif;
+    }
+
+    .demands-board-toolbar p {
+      margin: 0;
+    }
+
+    .demands-sort-note {
+      color: #d34f8c;
+      text-align: right;
+    }
+
+    .demands-tabs {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding: 6px;
+      border: 2px solid #f6dc68;
+      border-radius: 999px;
+      background: rgb(255 250 227 / 96%);
+      scrollbar-width: thin;
+    }
+
+    .demands-tab {
+      display: inline-flex;
+      flex: 1 0 auto;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 42px;
+      padding: 0 15px;
+      border: 0;
+      border-radius: 999px;
+      background: transparent;
+      color: #795b44;
+      cursor: pointer;
+      font: 650 12px system-ui, sans-serif;
+      white-space: nowrap;
+    }
+
+    .demands-tab:hover {
+      background: #fff3b0;
+    }
+
+    .demands-tab[aria-selected="true"] {
+      background: #f74c9b;
+      box-shadow: 0 3px 8px rgb(247 76 155 / 22%);
+      color: white;
+    }
+
+    .demands-tab:focus-visible {
+      outline: 3px solid #d34f8c;
+      outline-offset: 2px;
+    }
+
+    .demands-tab-count {
+      display: inline-grid;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 5px;
+      place-items: center;
+      border-radius: 999px;
+      background: rgb(112 90 66 / 12%);
+      font-size: 10px;
+    }
+
+    .demands-tab[aria-selected="true"] .demands-tab-count {
+      background: rgb(255 255 255 / 24%);
+    }
+
+    .organizer-panel {
+      margin-top: 18px;
+      padding: clamp(16px, 2.7vw, 30px);
+      border: 3px solid #f6dc68;
+      border-radius: 26px;
+      background: rgb(255 250 227 / 97%);
+      box-shadow: 0 12px 28px rgb(139 84 104 / 12%);
+      color: #705a42;
+    }
+
+    .organizer-panel-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin: 0 0 18px;
+    }
+
+    .organizer-panel-heading h2 {
+      margin: 0;
+      color: #f74c9b;
+      font: 400 clamp(27px, 3vw, 36px) / 1.1 "Carlson script", "Playball", cursive;
+    }
+
+    .organizer-panel-heading p {
+      margin: 5px 0 0;
+      color: #795b44;
+      font: 400 12px / 1.5 system-ui, sans-serif;
+    }
+
+    .calendar-toolbar {
+      display: grid;
+      grid-template-columns: auto auto minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 9px;
+      margin: 0 0 16px;
+    }
+
+    .calendar-toolbar h3 {
+      margin: 0;
+      color: #705a42;
+      font: 700 14px system-ui, sans-serif;
+      text-align: center;
+    }
+
+    .calendar-nav-button,
+    .calendar-today-button {
+      min-width: 38px;
+      min-height: 36px;
+      padding: 0 10px;
+      border: 1px solid #f1bdd2;
+      border-radius: 9px;
+      background: #fffdf6;
+      color: #a62961;
+      cursor: pointer;
+      font: 700 12px system-ui, sans-serif;
+    }
+
+    .calendar-nav-button:hover,
+    .calendar-today-button:hover {
+      background: #fce5ee;
+    }
+
+    .calendar-week-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(105px, 1fr));
+      align-items: start;
+      gap: 9px;
+      overflow-x: auto;
+      padding: 2px 2px 10px;
+      scrollbar-width: thin;
+    }
+
+    .calendar-day {
+      min-height: 210px;
+      padding: 10px;
+      border: 1px solid #f1bdd2;
+      border-radius: 14px;
+      background: #fffdf8;
+    }
+
+    .calendar-day.is-today {
+      border-color: #f74c9b;
+      box-shadow: inset 0 0 0 1px #f74c9b;
+    }
+
+    .calendar-day > header {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      align-items: center;
+      gap: 6px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #f6dce6;
+    }
+
+    .calendar-day-name {
+      color: #927d86;
+      font: 700 10px system-ui, sans-serif;
+      text-transform: uppercase;
+    }
+
+    .calendar-day-number {
+      display: grid;
+      width: 27px;
+      height: 27px;
+      place-items: center;
+      border-radius: 50%;
+      background: #fce5ee;
+      color: #a62961;
+      font: 700 12px system-ui, sans-serif;
+    }
+
+    .calendar-day.is-today .calendar-day-number {
+      background: #f74c9b;
+      color: #fff;
+    }
+
+    .calendar-day-add {
+      width: 27px;
+      height: 27px;
+      border: 0;
+      border-radius: 50%;
+      background: transparent;
+      color: #d34f8c;
+      cursor: pointer;
+      font: 700 18px system-ui, sans-serif;
+    }
+
+    .calendar-day-add:hover {
+      background: #fce5ee;
+    }
+
+    .calendar-day-empty {
+      margin: 12px 0 0;
+      color: #a9969d;
+      font: 400 10px / 1.4 system-ui, sans-serif;
+      text-align: center;
+    }
+
+    .calendar-event-card {
+      margin-top: 9px;
+      padding: 9px;
+      border-left: 3px solid #f74c9b;
+      border-radius: 8px;
+      background: #fff0f5;
+      overflow-wrap: anywhere;
+    }
+
+    .calendar-event-time {
+      display: block;
+      color: #a62961;
+      font: 700 10px system-ui, sans-serif;
+    }
+
+    .calendar-event-card h4 {
+      margin: 4px 0;
+      color: #503c32;
+      font: 700 11px / 1.35 system-ui, sans-serif;
+    }
+
+    .calendar-event-card p {
+      margin: 5px 0 0;
+      color: #705a42;
+      font: 400 10px / 1.4 system-ui, sans-serif;
+      white-space: pre-wrap;
+    }
+
+    .calendar-event-card a {
+      color: #a62961;
+      text-decoration: underline;
+      overflow-wrap: anywhere;
+    }
+
+    .calendar-event-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 4px;
+      margin-top: 6px;
+    }
+
+    .calendar-event-actions button {
+      padding: 4px 6px;
+      border: 0;
+      border-radius: 5px;
+      background: transparent;
+      color: #a62961;
+      cursor: pointer;
+      font: 650 10px system-ui, sans-serif;
+    }
+
+    .calendar-event-actions button:hover {
+      background: #fce5ee;
+    }
+
+    .calendar-event-editor {
+      margin: 0 0 18px;
+      padding: 18px;
+      border: 2px solid #f1bdd2;
+      border-radius: 18px;
+      background: #fff6f9;
+    }
+
+    .calendar-event-editor h3 {
+      margin: 0 0 14px;
+      color: #d34f8c;
+      font: 700 16px system-ui, sans-serif;
+    }
+
+    .calendar-event-form-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .calendar-event-field--title,
+    .calendar-event-field--notes {
+      grid-column: 1 / -1;
+    }
+
+    .calendar-event-field--notes textarea {
+      min-height: 65px;
+    }
+
+    .organizer-empty {
+      padding: 22px;
+      border: 1px dashed rgb(112 90 66 / 28%);
+      border-radius: 15px;
+      color: #927d62;
+      font: 400 13px / 1.55 system-ui, sans-serif;
+      text-align: center;
+    }
+
+    .demand-checklist-editor {
+      grid-column: 1 / -1;
+    }
+
+    .demand-checklist-list {
+      display: grid;
+      gap: 7px;
+      margin: 12px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .demand-checklist-item {
+      display: grid;
+      grid-template-columns: 19px minmax(0, 1fr);
+      align-items: start;
+      gap: 8px;
+      color: #5d4b3d;
+      font: 400 12px / 1.45 system-ui, sans-serif;
+      overflow-wrap: anywhere;
+    }
+
+    .demand-checklist-item.is-checked span {
+      color: #927d62;
+      text-decoration: line-through;
+    }
+
+    .demand-checklist-item input,
+    .closeout-check input {
+      width: 16px;
+      height: 16px;
+      margin: 1px 0 0;
+      accent-color: #f74c9b;
+      cursor: pointer;
+    }
+
+    .demand-progress {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 9px;
+      margin: 12px 0 0;
+      color: #795b44;
+      font: 600 10px / 1.3 system-ui, sans-serif;
+    }
+
+    .demand-progress-track {
+      height: 7px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: #f7d8e6;
+    }
+
+    .demand-progress-fill {
+      display: block;
+      height: 100%;
+      border-radius: inherit;
+      background: #f74c9b;
+    }
+
+    .demand-status-complete {
+      color: #927d62;
+      font: 650 10px system-ui, sans-serif;
+      text-transform: uppercase;
+    }
+
+    .demand-archive-list,
+    .oncall-log-list,
+    .daily-note-history {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+      gap: 12px;
+    }
+
+    .oncall-form-grid,
+    .daily-note-form {
+      display: grid;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .oncall-form-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .oncall-form-grid .demand-field--wide {
+      grid-column: 1 / -1;
+    }
+
+    .oncall-log-card,
+    .daily-note-history-card {
+      padding: 16px;
+      border: 1px solid #f1d98b;
+      border-radius: 16px;
+      background: #fffdf6;
+      box-shadow: 0 4px 11px rgb(112 90 66 / 8%);
+      color: #5d4b3d;
+    }
+
+    .oncall-log-card header,
+    .daily-note-history-card header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .oncall-log-card h3,
+    .daily-note-history-card h3 {
+      margin: 0;
+      color: #d34f8c;
+      font: 700 14px / 1.35 system-ui, sans-serif;
+      overflow-wrap: anywhere;
+    }
+
+    .oncall-log-card time,
+    .daily-note-history-card time {
+      display: block;
+      margin: 5px 0 0;
+      color: #927d62;
+      font: 500 10px / 1.4 system-ui, sans-serif;
+    }
+
+    .oncall-log-card p,
+    .daily-note-history-card p {
+      margin: 10px 0 0;
+      color: #705a42;
+      font: 400 12px / 1.5 system-ui, sans-serif;
+      overflow-wrap: anywhere;
+      white-space: pre-wrap;
+    }
+
+    .oncall-log-card .demand-card-actions {
+      margin-top: 10px;
+      justify-content: flex-end;
+    }
+
+    .daily-note-form {
+      grid-template-columns: minmax(180px, 0.3fr) minmax(0, 1fr);
+      align-items: end;
+      padding: 18px;
+      border: 2px solid #f6dc68;
+      border-radius: 18px;
+      background: #fff3b0;
+    }
+
+    .daily-note-form .demand-field--note {
+      grid-column: 1 / -1;
+    }
+
+    .daily-note-form .demand-field textarea {
+      min-height: 190px;
+      background:
+        repeating-linear-gradient(transparent 0 30px, rgb(211 79 140 / 14%) 30px 31px),
+        #fffdf6;
+      line-height: 31px;
+    }
+
+    .daily-note-actions {
+      display: flex;
+      justify-content: flex-end;
+      grid-column: 1 / -1;
+    }
+
+    .daily-note-history-heading {
+      margin: 24px 0 12px;
+      color: #795b44;
+      font: 700 13px system-ui, sans-serif;
+    }
+
+    .daily-note-history-card button {
+      margin-top: 10px;
+      padding: 6px 10px;
+      border: 1px solid #f1bdd2;
+      border-radius: 999px;
+      background: #fce5ee;
+      color: #a62961;
+      cursor: pointer;
+      font: 650 11px system-ui, sans-serif;
+    }
+
+    .closeout-summary {
+      margin: 0 0 16px;
+      color: #795b44;
+      font: 400 13px / 1.5 system-ui, sans-serif;
+    }
+
+    .closeout-progress {
+      margin: 0 0 18px;
+      color: #d34f8c;
+      font: 700 12px system-ui, sans-serif;
+    }
+
+    .closeout-list {
+      display: grid;
+      gap: 9px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .closeout-check {
+      display: grid;
+      grid-template-columns: 19px minmax(0, 1fr);
+      align-items: start;
+      gap: 10px;
+      padding: 13px 15px;
+      border: 1px solid #f1d98b;
+      border-radius: 13px;
+      background: #fffdf6;
+      color: #5d4b3d;
+      font: 500 13px / 1.45 system-ui, sans-serif;
+      cursor: pointer;
+    }
+
+    .closeout-check.is-checked span {
+      color: #927d62;
+      text-decoration: line-through;
+    }
+
+    .demands-board {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: start;
+      gap: 16px;
+    }
+
+    .demand-column {
+      min-width: 0;
+      min-height: 250px;
+      padding: 15px;
+      border: 2px solid #f6dc68;
+      border-top: 5px solid #f74c9b;
+      border-radius: 22px;
+      background: #fff3b0;
+    }
+
+    .demand-column[data-demand-column="in_progress"] {
+      border-top-color: #d34f8c;
+    }
+
+    .demand-column[data-demand-column="done"] {
+      border-top-color: #efbd65;
+    }
+
+    .demand-column-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 0 0 14px;
+    }
+
+    .demand-column-header h2 {
+      margin: 0;
+      color: #705a42;
+      font: 700 14px / 1.3 system-ui, sans-serif;
+    }
+
+    .demand-column-count {
+      display: grid;
+      min-width: 25px;
+      height: 25px;
+      padding: 0 7px;
+      place-items: center;
+      border-radius: 999px;
+      background: #fffaf0;
+      color: #d34f8c;
+      font: 700 11px system-ui, sans-serif;
+    }
+
+    .demand-column-list {
+      display: grid;
+      gap: 11px;
+    }
+
+    .demand-column-empty {
+      margin: 4px 0;
+      color: #927d62;
+      font: 400 12px / 1.5 system-ui, sans-serif;
+    }
+
+    .demand-card {
+      min-width: 0;
+      padding: 14px;
+      border-left: 5px solid #d6a64e;
+      border-radius: 15px;
+      background: #fffaf0;
+      box-shadow: 0 4px 12px rgb(112 90 66 / 10%);
+      color: #503c32;
+    }
+
+    .demand-card--high {
+      border-left-color: #f74c9b;
+    }
+
+    .demand-card--medium {
+      border-left-color: #d6a64e;
+    }
+
+    .demand-card--low {
+      border-left-color: #8c9b62;
+    }
+
+    .demand-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .demand-priority {
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: #f9d5e5;
+      color: #a62961;
+      font: 750 10px / 1.2 system-ui, sans-serif;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .demand-priority--medium {
+      background: #fff0b0;
+      color: #705a42;
+    }
+
+    .demand-priority--low {
+      background: #e8ebd3;
+      color: #546039;
+    }
+
+    .demand-card-actions {
+      display: flex;
+      gap: 4px;
+    }
+
+    .demand-card-actions button {
+      min-height: 28px;
+      padding: 0 7px;
+      border: 0;
+      border-radius: 6px;
+      background: transparent;
+      color: #795b44;
+      cursor: pointer;
+      font: 650 11px system-ui, sans-serif;
+    }
+
+    .demand-card-actions button:hover {
+      background: #f9d5e5;
+      color: #a62961;
+    }
+
+    .demand-card-title {
+      margin: 12px 0 7px;
+      color: #503c32;
+      font: 700 15px / 1.35 system-ui, sans-serif;
+      overflow-wrap: anywhere;
+    }
+
+    .demand-card-description {
+      margin: 0;
+      color: #705a42;
+      font: 400 12px / 1.5 system-ui, sans-serif;
+      overflow-wrap: anywhere;
+      white-space: pre-wrap;
+    }
+
+    .demand-card-meta {
+      display: grid;
+      gap: 4px;
+      margin: 12px 0 0;
+      color: #795b44;
+      font: 500 11px / 1.4 system-ui, sans-serif;
+      overflow-wrap: anywhere;
+    }
+
+    .demand-card-meta:empty {
+      display: none;
+    }
+
+    .demand-card-meta span {
+      display: block;
+    }
+
+    .demand-status-control {
+      display: grid;
+      gap: 5px;
+      margin-top: 12px;
+      color: #795b44;
+      font: 650 10px / 1.2 system-ui, sans-serif;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .demand-card select {
+      width: 100%;
+      min-height: 34px;
+      padding: 6px 8px;
+      border: 1px solid #d5c4a4;
+      border-radius: 7px;
+      background: #fffdf6;
+      color: #503c32;
+      font: 600 12px system-ui, sans-serif;
+      letter-spacing: normal;
+      text-transform: none;
+    }
+
+    @media (max-width: 760px) {
+      .demands-screen {
+        padding: 18px 16px 28px;
+      }
+
+      .demands-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 18px;
+        margin: 28px 0 22px;
+      }
+
+      .demands-header h1 {
+        font-size: clamp(34px, 9vw, 48px);
+      }
+
+      .demands-header > .demand-primary-button {
+        width: 100%;
+      }
+
+      .demand-form-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .calendar-event-form-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .calendar-week-grid {
+        grid-template-columns: repeat(7, minmax(130px, 1fr));
+      }
+
+      .demands-board {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .demand-column {
+        min-height: 160px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .demand-form-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .calendar-event-form-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .calendar-event-field--title,
+      .calendar-event-field--notes {
+        grid-column: auto;
+      }
+
+      .oncall-form-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .oncall-form-grid .demand-field--wide {
+        grid-column: auto;
+      }
+
+      .demand-field--description {
+        grid-column: auto;
+      }
+
+      .demands-board-toolbar {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .demands-sort-note {
+        text-align: left;
+      }
+
+      .demand-form-actions {
+        flex-direction: column-reverse;
+      }
+
+      .demand-form-actions button {
+        width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .record-platter,
+      .goal-details-record-platter {
+        animation-play-state: paused;
+      }
+
+      .home-goal-progress-fill {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <section id="login-screen" class="auth-screen" aria-label="Entrar no PDI">
+    <div class="halftone" aria-hidden="true"></div>
+    <div class="auth-card">
+      <h1>Meu PDI</h1>
+      <p class="auth-intro">Entre para acessar seu espaço pessoal.</p>
+      <form id="login-form" class="auth-form">
+        <label>
+          E-mail
+          <input id="login-email" type="email" autocomplete="username" required>
+        </label>
+        <label>
+          Senha
+          <input id="login-password" type="password" autocomplete="current-password" required>
+        </label>
+        <button id="login-submit" class="auth-submit" type="submit">Entrar</button>
+      </form>
+      <p id="login-status" class="auth-status" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <main id="pdi-content" hidden>
+    <section id="intro" class="home" aria-label="Tela inicial do PDI">
+      <div class="halftone" aria-hidden="true"></div>
+      <h1 class="headline">everything i want<br>wants me more.</h1>
+      <section class="home-counter" aria-label="Contagem regressiva para o fim do contrato">
+        <div class="home-counter-widget-wrap">
+          <button
+            id="home-counter-trigger"
+            class="home-counter-widget"
+            type="button"
+            aria-label="Escolher data final do contrato"
+            title="Clique nos números coloridos para escolher a data"
+          >
+            <img class="home-counter-art" src="img/contador-home.png" alt="">
+            <span id="home-countdown-digits" class="home-countdown-digits" aria-hidden="true"></span>
+          </button>
+          <input id="home-contract-date" class="home-counter-date" type="date" aria-label="Data final do contrato" tabindex="-1" aria-hidden="true">
+        </div>
+      </section>
+      <section class="home-goal-progress" aria-labelledby="home-goal-progress-title">
+        <h2 id="home-goal-progress-title">Acompanhamento de metas</h2>
+        <p class="home-goal-progress-count">
+          <strong id="home-goal-progress-count">0/0</strong>
+          <span id="home-goal-progress-label">metas definidas</span>
+        </p>
+        <div
+          id="home-goal-progress-bar"
+          class="home-goal-progress-bar"
+          role="progressbar"
+          aria-label="Metas concluídas"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="0"
+          aria-valuetext="Sem metas definidas"
+        >
+          <span id="home-goal-progress-fill" class="home-goal-progress-fill"></span>
+        </div>
+        <p id="home-goal-progress-note" class="home-goal-progress-note" aria-live="polite">
+          Adicione metas ao PDI para iniciar.
+        </p>
+      </section>
+      <div class="record">
+        <img class="record-platter" src="img/disco-novo-platter.png" alt="">
+        <img class="record-center" src="img/disco-novo-center.png" alt="">
+        <img class="record-needle" src="img/disco-novo-needle.png" alt="">
+        <button id="record-trigger" class="record-trigger" type="button" aria-label="Abrir meu PDI"></button>
+      </div>
+      <button id="home-open-demands" class="home-notes-trigger" type="button" aria-label="Abrir organizador de demandas" title="Organizador de demandas">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M7 3.75h7l4 4v12.5H7z"></path>
+          <path d="M14 3.75v4h4M10 12h5M10 15.5h5"></path>
+        </svg>
+      </button>
+    </section>
+
+    <section id="dashboard" class="dashboard" aria-label="Meu PDI" hidden>
+      <div class="halftone" aria-hidden="true"></div>
+      <div id="dashboard-art" class="dashboard-art">
+        <img class="photo-strip-art" src="img/fotos.png" alt="">
+        <button
+          id="photo-strip-drag"
+          class="photo-strip-drag"
+          type="button"
+          role="slider"
+          aria-label="Posição vertical da sequência de fotos"
+          aria-orientation="vertical"
+          aria-valuemin="-14"
+          aria-valuemax="14"
+          aria-valuenow="0"
+          aria-valuetext="Posição inicial"
+          title="Arraste para mover a sequência para cima ou para baixo"
+        ></button>
+        <img class="camera-art" src="img/camera.png" alt="">
+      </div>
+      <header class="goal-heading">
+        <span class="goal-star" aria-hidden="true"></span>
+        <p id="objective-display" class="objective-input" aria-label="Objetivo principal"></p>
+      </header>
+      <section class="goals-decor" aria-labelledby="goals-label">
+        <h2 id="goals-label" class="goals-label">METAS</h2>
+        <ul id="goal-list" class="goal-list" aria-label="Lista de metas"></ul>
+        <button id="goal-add" class="goal-add" type="button">+ Adicionar meta</button>
+      </section>
+      <div class="goals-sticker" aria-hidden="true">
+        <span>Who are</span>
+        <span>we trying to</span>
+        <span>impress?</span>
+      </div>
+
+      <section class="memory-layout" aria-label="Mural de memórias; use as setas para ver mais fotos" tabindex="0">
+        <div id="photo-grid" class="memory-gallery"></div>
+      </section>
+
+      <footer class="dashboard-footer">
+        <p id="dashboard-status" class="dashboard-status" role="status" aria-live="polite"></p>
+        <button id="back-home" type="button" aria-label="Voltar à tela inicial" title="Voltar à tela inicial"><span aria-hidden="true">←</span></button>
+        <button id="open-goal-details" type="button" aria-label="Abrir detalhamento das metas" title="Detalhar metas"><span aria-hidden="true">→</span></button>
+        <button id="sign-out" type="button">Sair</button>
+      </footer>
+
+      <input id="photo-input" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/avif" multiple hidden>
+    </section>
+
+    <section id="goal-details" class="goal-details-screen improvements-screen" aria-label="Detalhamento das metas" hidden>
+      <div class="improvements-halftone" aria-hidden="true"></div>
+      <header class="improvements-header">
+        <span class="improvements-star" aria-hidden="true">✦</span>
+        <h1>detalhando metas</h1>
+      </header>
+      <nav class="improvements-nav" aria-label="Navegação do detalhamento das metas">
+        <button id="back-dashboard-from-details" type="button" aria-label="Voltar ao PDI" title="Voltar ao PDI"><span aria-hidden="true">←</span></button>
+        <button id="open-improvements" type="button" aria-label="Ir para melhorias" title="Ir para melhorias"><span aria-hidden="true">→</span></button>
+      </nav>
+      <section class="goal-details-content" aria-label="Escolha e detalhamento de metas">
+        <p class="goal-details-prompt">Escolha uma meta para detalhar:</p>
+        <div id="goal-details-list" class="goal-details-list" role="group" aria-label="Metas"></div>
+        <p id="goal-details-empty" class="goal-details-empty" hidden>Adicione uma meta no PDI para detalhá-la.</p>
+        <div id="goal-details-form" class="goal-details-form">
+          <h2 id="goal-details-title"></h2>
+          <div class="improvement-field">
+            <label for="goal-detail-obstacle">Qual o impedimento?</label>
+            <textarea id="goal-detail-obstacle" class="improvement-note" data-goal-detail-field="obstacle" rows="3" maxlength="500" placeholder="O que pode dificultar essa meta?"></textarea>
+          </div>
+          <div class="improvement-field">
+            <label for="goal-detail-action-plan">Qual meu plano de ação?</label>
+            <textarea id="goal-detail-action-plan" class="improvement-note" data-goal-detail-field="actionPlan" rows="3" maxlength="500" placeholder="Quais passos vou seguir?"></textarea>
+          </div>
+          <div class="improvement-field">
+            <label for="goal-detail-measure">Como eu vou medir?</label>
+            <textarea id="goal-detail-measure" class="improvement-note" data-goal-detail-field="measure" rows="3" maxlength="500" placeholder="Como vou acompanhar meu progresso?"></textarea>
+          </div>
+          <div class="improvement-field">
+            <label for="goal-detail-deadline">Prazo</label>
+            <textarea id="goal-detail-deadline" class="improvement-note" data-goal-detail-field="deadline" rows="3" maxlength="500" placeholder="Quando pretendo concluir essa meta?"></textarea>
+          </div>
+        </div>
+      </section>
+      <div class="goal-details-record" aria-hidden="true">
+        <img class="goal-details-record-platter" src="img/disco-novo-platter.png" alt="">
+        <img src="img/disco-novo-center.png" alt="">
+      </div>
+    </section>
+
+    <section id="improvements" class="improvements-screen" aria-label="Destacando melhorias" hidden>
+      <div class="improvements-halftone" aria-hidden="true"></div>
+      <header class="improvements-header">
+        <span class="improvements-star" aria-hidden="true">✦</span>
+        <h1>destacando melhorias</h1>
+      </header>
+      <nav class="improvements-nav" aria-label="Navegação da tela de melhorias">
+        <button id="back-goal-details" type="button" aria-label="Voltar ao detalhamento das metas" title="Voltar às metas"><span aria-hidden="true">←</span></button>
+      </nav>
+      <section class="improvements-board" aria-label="Plano de melhorias">
+        <div class="improvements-headings">
+          <span aria-hidden="true"></span>
+          <h2>O QUE MELHORAR</h2>
+          <h2>COMO FAZER</h2>
+          <h2>EM QUANTO TEMPO</h2>
+        </div>
+        <div class="improvements-list" id="improvements-list">
+          <div class="improvements-row" role="group" aria-labelledby="improvement-row-title-1">
+            <h3 id="improvement-row-title-1" class="improvement-row-title">
+              <span class="improvement-index" aria-hidden="true">01</span>
+              <span class="improvement-row-name">Melhoria 1</span>
+            </h3>
+            <div class="improvement-field">
+              <label for="improvement-1-what">O que melhorar</label>
+              <textarea id="improvement-1-what" class="improvement-note" rows="2" maxlength="500" placeholder="Ex.: falar em público"></textarea>
+            </div>
+            <div class="improvement-field">
+              <label for="improvement-1-how">Como fazer</label>
+              <textarea id="improvement-1-how" class="improvement-note" rows="2" maxlength="500" placeholder="Ex.: praticar apresentações"></textarea>
+            </div>
+            <div class="improvement-field">
+              <label for="improvement-1-when">Em quanto tempo</label>
+              <textarea id="improvement-1-when" class="improvement-note" rows="2" maxlength="500" placeholder="Ex.: 1 mês"></textarea>
+            </div>
+          </div>
+          <div class="improvements-row" role="group" aria-labelledby="improvement-row-title-2">
+            <h3 id="improvement-row-title-2" class="improvement-row-title">
+              <span class="improvement-index" aria-hidden="true">02</span>
+              <span class="improvement-row-name">Melhoria 2</span>
+            </h3>
+            <div class="improvement-field">
+              <label for="improvement-2-what">O que melhorar</label>
+              <textarea id="improvement-2-what" class="improvement-note" rows="2" maxlength="500" placeholder="Ex.: organizar prioridades"></textarea>
+            </div>
+            <div class="improvement-field">
+              <label for="improvement-2-how">Como fazer</label>
+              <textarea id="improvement-2-how" class="improvement-note" rows="2" maxlength="500" placeholder="Ex.: planejar a semana"></textarea>
+            </div>
+            <div class="improvement-field">
+              <label for="improvement-2-when">Em quanto tempo</label>
+              <textarea id="improvement-2-when" class="improvement-note" rows="2" maxlength="500" placeholder="Ex.: 2 semanas"></textarea>
+            </div>
+          </div>
+          <div class="improvements-row" role="group" aria-labelledby="improvement-row-title-3">
+            <h3 id="improvement-row-title-3" class="improvement-row-title">
+              <span class="improvement-index" aria-hidden="true">03</span>
+              <span class="improvement-row-name">Melhoria 3</span>
+            </h3>
+            <div class="improvement-field">
+              <label for="improvement-3-what">O que melhorar</label>
+              <textarea id="improvement-3-what" class="improvement-note" rows="2" maxlength="500" placeholder="Ex.: pedir feedback"></textarea>
+            </div>
+            <div class="improvement-field">
+              <label for="improvement-3-how">Como fazer</label>
+              <textarea id="improvement-3-how" class="improvement-note" rows="2" maxlength="500" placeholder="Ex.: conversar com a equipe"></textarea>
+            </div>
+            <div class="improvement-field">
+              <label for="improvement-3-when">Em quanto tempo</label>
+              <textarea id="improvement-3-when" class="improvement-note" rows="2" maxlength="500" placeholder="Ex.: mensalmente"></textarea>
+            </div>
+          </div>
+        </div>
+        <button id="add-improvement" class="add-improvement" type="button">+ Adicionar melhoria</button>
+        <section class="pdi-export" aria-label="Baixar o plano de desenvolvimento">
+          <button id="download-pdi-pdf" class="pdi-download-button" type="button">
+            <span>Baixar PDI em PDF</span>
+          </button>
+          <p id="pdi-export-status" class="pdi-export-status" role="status" aria-live="polite"></p>
+        </section>
+      </section>
+    </section>
+
+    <section id="demands-screen" class="demands-screen" aria-label="Organizador de demandas" hidden>
+      <div class="demands-shell">
+        <button id="demands-back-home" class="demands-back" type="button" aria-label="Voltar à tela do disco">
+          <span aria-hidden="true">←</span>
+          <span>Tela inicial</span>
+        </button>
+
+        <header class="demands-header">
+          <div>
+            <h1>Demandas</h1>
+          </div>
+        </header>
+
+        <p id="demands-status" class="demands-status" role="status" aria-live="polite"></p>
+
+        <nav class="demands-tabs" role="tablist" aria-label="Áreas de organização">
+          <button id="organizer-tab-demands" class="demands-tab" type="button" role="tab" data-organizer-tab="demands" aria-controls="organizer-panel-demands" aria-selected="true" tabindex="0">Demandas</button>
+          <button id="organizer-tab-calendar" class="demands-tab" type="button" role="tab" data-organizer-tab="calendar" aria-controls="organizer-panel-calendar" aria-selected="false" tabindex="-1">Agenda</button>
+          <button id="organizer-tab-backlog" class="demands-tab" type="button" role="tab" data-organizer-tab="backlog" aria-controls="organizer-panel-backlog" aria-selected="false" tabindex="-1">
+            Backlog <span id="backlog-count" class="demands-tab-count">0</span>
+          </button>
+          <button id="organizer-tab-oncall" class="demands-tab" type="button" role="tab" data-organizer-tab="oncall" aria-controls="organizer-panel-oncall" aria-selected="false" tabindex="-1">On-call</button>
+          <button id="organizer-tab-daily-note" class="demands-tab" type="button" role="tab" data-organizer-tab="daily-note" aria-controls="organizer-panel-daily-note" aria-selected="false" tabindex="-1">Nota diária</button>
+          <button id="organizer-tab-closeout" class="demands-tab" type="button" role="tab" data-organizer-tab="closeout" aria-controls="organizer-panel-closeout" aria-selected="false" tabindex="-1">Encerramento</button>
+        </nav>
+
+        <section id="organizer-panel-demands" class="organizer-panel" role="tabpanel" data-organizer-panel="demands" aria-labelledby="organizer-tab-demands" tabindex="0">
+          <header class="organizer-panel-heading">
+            <div>
+              <h2>Demandas em andamento</h2>
+              <p>Divida cada demanda em etapas e acompanhe o progresso pelos checks.</p>
+            </div>
+            <button id="demand-new" class="demand-primary-button" type="button">
+              <span aria-hidden="true">+</span>
+              <span>Nova demanda</span>
+            </button>
+          </header>
+
+          <section id="demand-editor" class="demand-editor" aria-labelledby="demand-form-heading" hidden>
+            <form id="demand-form">
+              <h2 id="demand-form-heading">Nova demanda</h2>
+              <div class="demand-form-grid">
+                <label class="demand-field">
+                  Título *
+                  <input id="demand-title" type="text" maxlength="120" placeholder="Ex.: preparar apresentação" required>
+                </label>
+                <label class="demand-field">
+                  Quem demandou
+                  <input id="demand-requester" type="text" maxlength="120" placeholder="Nome da pessoa ou equipe">
+                </label>
+                <label class="demand-field">
+                  Categoria/área
+                  <input id="demand-category" type="text" maxlength="80" placeholder="Ex.: atendimento, projeto">
+                </label>
+                <label class="demand-field">
+                  Prazo
+                  <input id="demand-deadline" type="date">
+                </label>
+                <label class="demand-field">
+                  Prioridade
+                  <select id="demand-priority">
+                    <option value="high">Alta</option>
+                    <option value="medium" selected>Média</option>
+                    <option value="low">Baixa</option>
+                  </select>
+                </label>
+                <label class="demand-field demand-field--description">
+                  Anotação
+                  <textarea id="demand-description" maxlength="1000" placeholder="Detalhes, próximos passos ou informações importantes"></textarea>
+                </label>
+                <label class="demand-field demand-checklist-editor">
+                  Etapas/checklist * (uma por linha)
+                  <textarea id="demand-checklist" maxlength="2000" placeholder="Entender a solicitação&#10;Executar a atividade&#10;Registrar o retorno" required></textarea>
+                </label>
+              </div>
+              <div class="demand-form-actions">
+                <button id="demand-cancel" class="demand-secondary-button" type="button">Cancelar</button>
+                <button class="demand-primary-button" type="submit">Salvar demanda</button>
+              </div>
+            </form>
+          </section>
+
+          <div class="demands-board-toolbar">
+            <p id="demands-count">0 demandas abertas</p>
+            <span class="demands-sort-note">Prioridade mais alta primeiro</span>
+          </div>
+
+          <div id="demands-board" class="demands-board" aria-label="Quadro de demandas por etapa">
+            <section class="demand-column" data-demand-column="todo" aria-labelledby="demand-column-title-todo">
+              <header class="demand-column-header">
+                <h2 id="demand-column-title-todo">A fazer</h2>
+                <span class="demand-column-count" data-demand-count>0</span>
+              </header>
+              <div class="demand-column-list"></div>
+              <p class="demand-column-empty">Nenhuma demanda nesta etapa.</p>
+            </section>
+            <section class="demand-column" data-demand-column="in_progress" aria-labelledby="demand-column-title-progress">
+              <header class="demand-column-header">
+                <h2 id="demand-column-title-progress">Em andamento</h2>
+                <span class="demand-column-count" data-demand-count>0</span>
+              </header>
+              <div class="demand-column-list"></div>
+              <p class="demand-column-empty">Nenhuma demanda nesta etapa.</p>
+            </section>
+          </div>
+        </section>
+
+        <section id="organizer-panel-calendar" class="organizer-panel" role="tabpanel" data-organizer-panel="calendar" aria-labelledby="organizer-tab-calendar" tabindex="0" hidden>
+          <header class="organizer-panel-heading">
+            <div>
+              <h2>Agenda da semana</h2>
+              <p>Duplique manualmente seus compromissos do Teams e organize a semana.</p>
+            </div>
+            <button id="calendar-event-new" class="demand-primary-button" type="button">+ Novo compromisso</button>
+          </header>
+
+          <div class="calendar-toolbar" aria-label="Navegação da agenda">
+            <button id="calendar-previous-week" class="calendar-nav-button" type="button" aria-label="Semana anterior">←</button>
+            <button id="calendar-current-week" class="calendar-today-button" type="button">Hoje</button>
+            <h3 id="calendar-week-label" aria-live="polite"></h3>
+            <button id="calendar-next-week" class="calendar-nav-button" type="button" aria-label="Próxima semana">→</button>
+          </div>
+
+          <section id="calendar-event-editor" class="calendar-event-editor" aria-labelledby="calendar-event-form-heading" hidden>
+            <form id="calendar-event-form">
+              <h3 id="calendar-event-form-heading">Novo compromisso</h3>
+              <div class="calendar-event-form-grid">
+                <label class="demand-field calendar-event-field--title">
+                  Título *
+                  <input id="calendar-event-title" type="text" maxlength="120" placeholder="Ex.: alinhamento semanal" required>
+                </label>
+                <label class="demand-field">
+                  Data *
+                  <input id="calendar-event-date" type="date" required>
+                </label>
+                <label class="demand-field">
+                  Início *
+                  <input id="calendar-event-start" type="time" required>
+                </label>
+                <label class="demand-field">
+                  Fim *
+                  <input id="calendar-event-end" type="time" required>
+                </label>
+                <label class="demand-field">
+                  Participantes
+                  <input id="calendar-event-participants" type="text" maxlength="300" placeholder="Pessoas ou equipe">
+                </label>
+                <label class="demand-field">
+                  Local ou link
+                  <input id="calendar-event-location" type="text" maxlength="300" placeholder="Sala ou link da reunião">
+                </label>
+                <label class="demand-field calendar-event-field--notes">
+                  Observações
+                  <textarea id="calendar-event-notes" maxlength="1000" placeholder="Pauta, contexto ou lembretes"></textarea>
+                </label>
+              </div>
+              <div class="demand-form-actions">
+                <button id="calendar-event-cancel" class="demand-secondary-button" type="button">Cancelar</button>
+                <button class="demand-primary-button" type="submit">Salvar compromisso</button>
+              </div>
+            </form>
+          </section>
+
+          <p id="calendar-empty" class="organizer-empty">Nenhum compromisso nesta semana. Use “Novo compromisso” para começar a duplicar sua agenda do Teams.</p>
+          <div id="calendar-week-grid" class="calendar-week-grid" role="region" tabindex="0" aria-label="Compromissos da semana"></div>
+        </section>
+
+        <section id="organizer-panel-backlog" class="organizer-panel" role="tabpanel" data-organizer-panel="backlog" aria-labelledby="organizer-tab-backlog" tabindex="0" hidden>
+          <header class="organizer-panel-heading">
+            <div>
+              <h2>Backlog realizado</h2>
+              <p>As demandas concluídas ficam guardadas aqui com o histórico dos checks.</p>
+            </div>
+          </header>
+          <p id="backlog-empty" class="organizer-empty">Quando todos os checks de uma demanda forem concluídos, ela aparecerá neste backlog.</p>
+          <div id="backlog-list" class="demand-archive-list"></div>
+        </section>
+
+        <section id="organizer-panel-oncall" class="organizer-panel" role="tabpanel" data-organizer-panel="oncall" aria-labelledby="organizer-tab-oncall" tabindex="0" hidden>
+          <header class="organizer-panel-heading">
+            <div>
+              <h2>Registro On-call</h2>
+              <p>Anote o atendimento prestado aos consumidores e qualquer próximo passo.</p>
+            </div>
+          </header>
+          <form id="oncall-form">
+            <div class="oncall-form-grid">
+              <label class="demand-field">
+                Consumidor *
+                <input id="oncall-consumer" type="text" maxlength="120" placeholder="Nome do consumidor" required>
+              </label>
+              <label class="demand-field">
+                Atendimento realizado *
+                <input id="oncall-service" type="text" maxlength="180" placeholder="Como você ajudou?" required>
+              </label>
+              <label class="demand-field demand-field--wide">
+                Resultado
+                <textarea id="oncall-outcome" maxlength="800" placeholder="O que foi resolvido?"></textarea>
+              </label>
+              <label class="demand-field demand-field--wide">
+                Próximo passo
+                <textarea id="oncall-next-step" maxlength="800" placeholder="Há algo que precisa ser acompanhado?"></textarea>
+              </label>
+            </div>
+            <div class="demand-form-actions">
+              <button class="demand-primary-button" type="submit">Salvar atendimento</button>
+            </div>
+          </form>
+          <div id="oncall-empty" class="organizer-empty">Seus registros de On-call aparecerão aqui.</div>
+          <div id="oncall-list" class="oncall-log-list"></div>
+        </section>
+
+        <section id="organizer-panel-daily-note" class="organizer-panel" role="tabpanel" data-organizer-panel="daily-note" aria-labelledby="organizer-tab-daily-note" tabindex="0" hidden>
+          <header class="organizer-panel-heading">
+            <div>
+              <h2>Nota diária</h2>
+              <p>Guarde extras, observações e pequenos lembretes do dia. Cada data mantém seu próprio histórico.</p>
+            </div>
+          </header>
+          <form id="daily-note-form" class="daily-note-form">
+            <label class="demand-field">
+              Data
+              <input id="daily-note-date" type="date" required>
+            </label>
+            <span aria-hidden="true"></span>
+            <label class="demand-field demand-field--note">
+              Anotações extras
+              <textarea id="daily-note-text" maxlength="3000" placeholder="O que mais você quer registrar hoje?" required></textarea>
+            </label>
+            <div class="daily-note-actions">
+              <button class="demand-primary-button" type="submit">Salvar nota do dia</button>
+            </div>
+          </form>
+          <p id="daily-note-status" class="demands-status" role="status" aria-live="polite"></p>
+          <h3 class="daily-note-history-heading">Histórico de notas</h3>
+          <p id="daily-note-history-empty" class="organizer-empty">As notas salvas de outros dias aparecerão aqui.</p>
+          <div id="daily-note-history" class="daily-note-history"></div>
+        </section>
+
+        <section id="organizer-panel-closeout" class="organizer-panel" role="tabpanel" data-organizer-panel="closeout" aria-labelledby="organizer-tab-closeout" tabindex="0" hidden>
+          <header class="organizer-panel-heading">
+            <div>
+              <h2>Antes de encerrar o dia</h2>
+              <p>Uma revisão rápida para não perder o andamento das demandas.</p>
+            </div>
+          </header>
+          <p class="closeout-summary">As marcações ficam salvas na sua conta até você desmarcá-las.</p>
+          <p id="closeout-progress" class="closeout-progress"></p>
+          <ul id="closeout-checklist" class="closeout-list"></ul>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <script
+    src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"
+    integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV"
+    crossorigin="anonymous"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
