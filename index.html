@@ -375,6 +375,25 @@
       font: 16px system-ui, sans-serif;
     }
 
+    .password-input-wrap {
+      position: relative;
+    }
+
+    .password-input-wrap input {
+      padding-right: 82px;
+    }
+
+    .password-toggle {
+      position: absolute;
+      top: 50%;
+      right: 8px;
+      padding: 6px;
+      transform: translateY(-50%);
+      background: transparent;
+      color: #705d46;
+      font: 600 12px system-ui, sans-serif;
+    }
+
     .auth-form input:focus-visible,
     .auth-form button:focus-visible,
     .dashboard button:focus-visible {
@@ -3231,7 +3250,10 @@
         </label>
         <label>
           Senha
-          <input id="login-password" type="password" autocomplete="current-password" required>
+          <span class="password-input-wrap">
+            <input id="login-password" type="password" autocomplete="current-password" required>
+            <button id="toggle-password" class="password-toggle" type="button" aria-controls="login-password" aria-pressed="false">Mostrar</button>
+          </span>
         </label>
         <button id="login-submit" class="auth-submit" type="submit">Entrar</button>
       </form>

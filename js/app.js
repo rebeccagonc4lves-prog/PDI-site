@@ -43,6 +43,7 @@
     loginForm: document.getElementById("login-form"),
     loginEmail: document.getElementById("login-email"),
     loginPassword: document.getElementById("login-password"),
+    togglePassword: document.getElementById("toggle-password"),
     loginSubmit: document.getElementById("login-submit"),
     loginStatus: document.getElementById("login-status"),
     pdiContent: document.getElementById("pdi-content"),
@@ -2113,6 +2114,13 @@
       );
     }
   }
+
+  elements.togglePassword.addEventListener("click", () => {
+    const showPassword = elements.loginPassword.type === "password";
+    elements.loginPassword.type = showPassword ? "text" : "password";
+    elements.togglePassword.textContent = showPassword ? "Ocultar" : "Mostrar";
+    elements.togglePassword.setAttribute("aria-pressed", String(showPassword));
+  });
 
   elements.loginForm.addEventListener("submit", async (event) => {
     event.preventDefault();
