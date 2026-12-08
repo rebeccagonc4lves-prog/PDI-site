@@ -28,7 +28,7 @@ grant execute on function public.is_pdi_owner() to authenticated;
 
 create table if not exists public.pdi_settings (
   user_id uuid primary key references auth.users (id) on delete cascade,
-  objective text not null default 'Objetivo principal: aproveitar ao máximo do meu estágio',
+  objective text not null default '',
   contract_end_date date,
   goals jsonb,
   demands jsonb not null default '[]'::jsonb,

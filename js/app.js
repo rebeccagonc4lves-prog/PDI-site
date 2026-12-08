@@ -1,7 +1,10 @@
 (() => {
   "use strict";
 
-  const DEFAULT_OBJECTIVE = "Objetivo principal: aproveitar o máximo do meu estágio";
+  const LEGACY_DEFAULT_OBJECTIVES = [
+    "Objetivo principal: aproveitar o máximo do meu estágio",
+    "Objetivo principal: aproveitar ao máximo do meu estágio"
+  ];
   const DEFAULT_GOAL_COUNT = 5;
   const DEFAULT_IMPROVEMENT_COUNT = 3;
   const DEMAND_STATUSES = [
@@ -1929,7 +1932,7 @@
         .from("pdi_settings")
         .insert({
           user_id: userId,
-          objective: DEFAULT_OBJECTIVE,
+          objective: "",
           demands: [],
           on_calls: [],
           daily_notes: [],
@@ -1950,7 +1953,10 @@
       savedSettings = createdSettings;
     }
 
-    elements.objectiveDisplay.textContent = savedSettings.objective;
+    const objectiveTitle =
+      typeof savedSettings.objective === "string" ? savedSettings.objective.trim() : "";
+    elements.objectiveDisplay.textContent =
+      LEGACY_DEFAULT_OBJECTIVES.includes(objectiveTitle) ? "" : objectiveTitle;
     goals = parseGoals(savedSettings.goals);
     demands = parseDemands(savedSettings.demands);
     onCalls = parseOnCalls(savedSettings.on_calls);
@@ -1983,10 +1989,6 @@
     }
 
     const objective = elements.objectiveDisplay.textContent.trim();
-    if (!objective) {
-      setMessage(statusElement, "Escreva um objetivo antes de salvar.", "error");
-      return false;
-    }
 
     try {
       const { error } = await supabaseClient
